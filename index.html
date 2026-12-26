@@ -2360,7 +2360,7 @@
     .ist-sub{font-size:.72rem;padding-right:12px}
   }
 
-  /* ---------- New Year boom wishes (30 seconds) ---------- */
+  /* ---------- New Year boom wishes (2 seconds) ---------- */
   body.ny-lock{overflow:hidden}
   .ny-boom{
     position:fixed;inset:0;z-index:300;display:grid;place-items:center;
@@ -2611,7 +2611,7 @@
   .confetti-layer i{opacity:.5}
   .fest-track{transition:transform .8s var(--ease)}
 
-  /* New Year wishes: same 30 seconds, calmer entrance + rays */
+  /* New Year wishes: 2 seconds only, calmer entrance + rays */
   .ny-rays{animation-duration:110s;opacity:.5}
   .ny-confetti i{opacity:.55}
   .ny-card{animation:calmRise .7s var(--ease) both}
@@ -3879,7 +3879,7 @@
   </div>
 </div>
 
-<!-- NEW YEAR BOOM WISHES — bursts in for 30 seconds in the New Year
+<!-- NEW YEAR BOOM WISHES — bursts in for 2 seconds in the New Year
      window (26 Dec – 1 Jan, IST) on the website and customer app -->
 <div class="ny-boom" id="nyBoom" hidden role="dialog" aria-modal="true" aria-labelledby="nyBoomTitle">
   <div class="ny-rays" aria-hidden="true"></div>
@@ -3896,7 +3896,7 @@
       <button type="button" class="btn btn-lime" id="nyContinue">Continue to Website</button>
     </div>
     <div class="ny-progress" aria-hidden="true"><i id="nyProgressBar"></i></div>
-    <p class="ny-count" id="nyCount">Wishes close in 30 seconds</p>
+    <p class="ny-count" id="nyCount">Wishes close in 2 seconds</p>
   </div>
 </div>
 
@@ -4920,7 +4920,7 @@
 (function(){
   "use strict";
   /* ============================================================
-     NEW YEAR BOOM WISHES — for 30 seconds.
+     NEW YEAR BOOM WISHES — for 2 seconds only.
      Bursts in on the website and in the customer app (same page)
      during the New Year window, 26 Dec – 1 Jan (IST), and again
      at the stroke of midnight into 1 Jan if the page stays open.
@@ -4935,7 +4935,7 @@
   var countEl = document.getElementById("nyCount");
   var barEl = document.getElementById("nyProgressBar");
   var waEl = document.getElementById("nyWa");
-  var DURATION = 30000;
+  var DURATION = 2000;
   var shownKey = "";
   var open = false;
   var timers = [];
@@ -5082,7 +5082,6 @@
     if (waEl) waEl.href = "https://wa.me/917845919400?text=" + encodeURIComponent(
       "Hello MK Tech, Happy New Year " + year + "!");
     var wishes = wishesFor(year);
-    var wi = 0;
     if (wishEl) { wishEl.textContent = wishes[0]; wishEl.classList.remove("fading"); }
     boom.hidden = false;
     document.body.classList.add("ny-lock");
@@ -5099,19 +5098,9 @@
       rafId = requestAnimationFrame(frame);
     }
 
-    /* rotate the wishes while the boom stays up */
-    timers.push(setInterval(function(){
-      wi = (wi + 1) % wishes.length;
-      if (!wishEl) return;
-      if (reduced) { wishEl.textContent = wishes[wi]; return; }
-      wishEl.classList.add("fading");
-      timers.push(setTimeout(function(){
-        wishEl.textContent = wishes[wi];
-        wishEl.classList.remove("fading");
-      }, 460));
-    }, 5000));
+    /* one wish stays readable for the whole 2 seconds */
 
-    /* 30-second countdown, then the wishes close by themselves */
+    /* 2-second countdown, then the wishes close by themselves */
     var endsAt = Date.now() + DURATION;
     function countdown(){
       var left = Math.max(endsAt - Date.now(), 0);
@@ -5123,7 +5112,7 @@
       if (left <= 0) closeBoom();
     }
     countdown();
-    timers.push(setInterval(countdown, 500));
+    timers.push(setInterval(countdown, 100));
   }
 
   var closeBtn2 = document.getElementById("nyClose");
