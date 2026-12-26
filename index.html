@@ -2519,6 +2519,129 @@
     .ny-card,.ny-year{animation:none}
   }
   @media print{ .ny-boom{display:none!important} }
+
+  /* ============================================================
+     CALM PREMIUM MOTION — blinking / flashing / clashing removed.
+     One gentle easing everywhere, small fades instead of pops,
+     no pulsing glows or shine sweeps, slow marquee, soft CCTV.
+     Festival, QR, IST clock, visitors and trust stay as they are.
+     ============================================================ */
+  :root{--spring:cubic-bezier(.25,.7,.3,1);--ease:cubic-bezier(.25,.7,.3,1)}
+
+  /* living gradients + drifting orbs: now still */
+  .topbar,.marquee,.amc-banner,.enquiry,.rating-card,.family-copy,.service-strip,.app-section,.equipment,.why,
+  .sec-head h2 .accent,.hero h1 .accent,.word-tech,.fest-slide h2 .gold{animation:none}
+  .hero::after{animation:none;opacity:.55}
+  #scrollProgress{box-shadow:none}
+
+  /* scroll reveal: one soft rise for every card, no direction clash */
+  .js .reveal.in,.js .reveal.rv-left.in,.js .reveal.rv-right.in,
+  .js .reveal.rv-zoom.in,.js .reveal.rv-pop.in,.js .phone.reveal.in{
+    animation:calmRise .65s var(--ease) backwards;animation-delay:var(--d,0s);
+  }
+  @keyframes calmRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .hero-copy>*,.fest-copy>*{animation:calmRise .7s var(--ease) backwards}
+  .hero-copy>.hero-price,.fest-copy>.fest-badge{animation:calmRise .7s var(--ease) backwards}
+  .hero-media{animation:calmRise .8s var(--ease) .15s backwards;translate:none}
+  .fest-art,.phone,.family-media img{translate:none}
+  .splash .splash-logo{animation:calmRise .55s var(--ease) both}
+  .install-sheet{animation:calmRise .45s var(--ease) both}
+  .faq[open] .faq-body{animation:calmRise .35s var(--ease) backwards}
+  .preview.flash,.search-pop{animation:none}
+  .trust.in .trust-item,.trust-badges.in .trust-badge,.fest-chips span,
+  .compare-card.in .price-row,.svc.in li,.seg button[aria-pressed="true"],
+  .bottom-nav a.active svg{animation:calmRise .5s var(--ease) backwards}
+  .ist-visitors{animation:calmRise .5s var(--ease) both}
+
+  /* floating / wiggling / bobbing: one slow, small drift or still */
+  @keyframes calmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .fest-art,.fest-card-art svg{animation:calmFloat 9s ease-in-out infinite}
+  .monitor,.hero-chip,.fest-badge,.save-badge,.visual-price,.coin,.phone,
+  .amc-icon,.price-badge,.off-badge,.new-tag,.family-badge,
+  .places .place-chip,.phone-tiles span,.tile .tile-icon,.svc .icon,.mini-svc .micon{
+    animation:none;
+  }
+  .anim-float{animation:calmFloat 7s ease-in-out infinite}
+  .anim-bob{animation:calmFloat 6s ease-in-out infinite}
+  .spin-slow{animation-duration:30s}
+  .route-dash{animation-duration:3.6s}
+  .wave{animation-duration:3.6s}
+  @keyframes wavePulse{0%,100%{opacity:.45}50%{opacity:.9}}
+  .lens-shine{animation:none;opacity:.7}
+
+  /* blinking dots + LEDs: steady, or a slow soft breath */
+  .place .dot,.ist-dot,.fest-countdown i,.cam-live,.stars,.stars-big,
+  .trust-item .stars,.rating-card .stars-big,.brand .mark g path,.brand .mark circle,
+  .qr-frame .corner,.float-wa,.float-wa svg{animation:none}
+  @keyframes softBlink{0%,100%{opacity:1}50%{opacity:.45}}
+  .monitor-bar .rec i{animation:softBlink 3.2s ease-in-out infinite}
+  .led{animation:softBlink 3.4s ease-in-out infinite}
+  .kutty-cam-inner{animation:kuttySway 8s ease-in-out infinite}
+  @keyframes kuttySway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.2deg)}}
+  .kutty-cam .rec-dot{animation:softBlink 3.2s ease-in-out infinite}
+  .kutty-cam .rec-halo{display:none}
+  .kutty-cam .kutty-wave{animation-duration:3.6s}
+  .kutty-cam .kutty-lens{animation-duration:9s}
+
+  /* pulsing glows + shine sweeps: off */
+  .hero-price,.hero .btn-wa,.fest-cta .btn-wa,.family-copy .btn,
+  .enquiry form .btn-wa,.fest-card .btn-wa{animation:none}
+  .hero-price::after,.service-strip::after,.rating-card::after,
+  .fest-slide::after,.amc-banner::after,.enquiry::after{display:none}
+  .ripple{opacity:.35}
+
+  /* CCTV monitor: slow, subtle */
+  .feed .scan{opacity:.16;animation-duration:12s}
+  .feed svg.scene{animation-duration:20s}
+  @keyframes feedPan{from{transform:scale(1.03) translate(-.6%,0)}to{transform:scale(1.07) translate(.6%,-.8%)}}
+  .feed .track{animation-duration:13s}
+
+  /* marquee: slow glide */
+  .marquee-track{animation-duration:70s}
+
+  /* festival layer: gentle, no twinkle clash */
+  .fest-garland{animation-duration:13s}
+  .fest-garland .gb{animation-duration:4.5s}
+  @keyframes bulbTwinkle{0%,100%{opacity:.82}50%{opacity:1}}
+  .fest-garland .gs,.fest-spark{animation:none;opacity:.55}
+  .fest-slide .fest-twinkle,.fest-twinkle{animation-duration:5s}
+  @keyframes festTwinkle{from{opacity:.45}to{opacity:.7}}
+  .fest-diyas .flame{animation-duration:2.6s}
+  .fest-diyas .flame-glow{animation-duration:3.4s}
+  .confetti-layer i{opacity:.5}
+  .fest-track{transition:transform .8s var(--ease)}
+
+  /* New Year wishes: same 30 seconds, calmer entrance + rays */
+  .ny-rays{animation-duration:110s;opacity:.5}
+  .ny-confetti i{opacity:.55}
+  .ny-card{animation:calmRise .7s var(--ease) both}
+  .ny-year{animation:calmRise .8s var(--ease) .25s both}
+  .ny-wish{transition:opacity .6s ease}
+
+  /* hovers: small lift, no tilt or jump */
+  .btn,.link-btn,.tile,.svc,.mini-svc,.equip-card,.compare-card,.why-item,
+  .step,.faq,.place-chip,.trust-badge,.listing-links a,.hero-points span,
+  .nav-strip a,.header-actions a,.seg button,.app-step,.equip-ask,
+  .compare-card .price-row,.fest-chips span,.amc-tags span,.monitor-foot span{
+    transition:transform .35s var(--ease),box-shadow .35s ease,background .25s ease,border-color .25s ease,color .25s ease;
+  }
+  .btn:hover,.tile:hover,.svc:hover,.mini-svc:hover,.equip-card:hover,
+  .compare-card:hover,.step:hover,.place-chip:hover,.trust-badge:hover,
+  .listing-links a:hover,.hero-points span:hover,.link-btn:hover{transform:translateY(-3px)}
+  .why-item:hover{transform:translateX(3px)}
+  .svc:hover .icon,.mini-svc:hover .micon,.tile:hover .tile-icon,
+  .compare-card:hover .cicon,.trust-item:hover .ticon,.why-item:hover .wicon{transform:scale(1.04)}
+  .svc-visual svg,.mini-visual svg,.equip-visual svg{transition:transform .8s var(--ease)}
+  .svc:hover .svc-visual svg,.mini-svc:hover .mini-visual svg,
+  .equip-card:hover .equip-visual svg{transform:scale(1.03)}
+  .hero-price{transform:none}
+  .fest-card:hover .fest-price{transform:translateY(-2px)}
+  .qr-frame a{transition:transform .35s var(--ease)}
+  .equip-visual svg,.svc-visual svg,.mini-visual svg{animation:none}
+  .tile-icon,.trust-item .ticon,.why-item .wicon,.compare-head .cicon,
+  .step .num,.app-step .num{animation:none}
+  .steps::before{animation:none}
+  .step:hover .num{transform:scale(1.05)}
 </style>
 </head>
 <body>
@@ -4123,7 +4246,7 @@
     var confetti = document.getElementById("confettiLayer");
     if (confetti && !reduced) {
       var colors = ["#ffd76a", "#ffffff", "#f472b6", "#4ade80", "#67e8f9", "#fb923c"];
-      for (var ci = 0; ci < 34; ci++) {
+      for (var ci = 0; ci < 10; ci++) {
         var piece = document.createElement("i");
         var size = 6 + Math.random() * 8;
         piece.style.left = (Math.random() * 100) + "%";
@@ -4132,7 +4255,7 @@
         if (ci % 3 === 0) piece.style.borderRadius = "50%";
         piece.style.background = colors[ci % colors.length];
         piece.style.setProperty("--sway", ((Math.random() * 90) - 45) + "px");
-        piece.style.animationDuration = (3.6 + Math.random() * 3.4) + "s";
+        piece.style.animationDuration = (8 + Math.random() * 5) + "s";
         piece.style.animationDelay = (-Math.random() * 6) + "s";
         confetti.appendChild(piece);
       }
@@ -4314,7 +4437,7 @@
     .map(function(sel){ return document.querySelector(sel); }).filter(Boolean);
   var ticking = false;
   function parallax(){
-    ticking = false;
+    ticking = false; return; /* calm motion: no parallax drift */
     document.documentElement.style.setProperty("--par", Math.min(window.scrollY, 900));
     var mid = window.innerHeight / 2;
     parEls.forEach(function(el){
@@ -4623,11 +4746,11 @@
 
   var slow = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)
           || (navigator.connection && navigator.connection.saveData);
-  var Q = (W < 640 ? 0.72 : 1) * (slow ? 0.55 : 1) * (mega ? 1.35 : 1);
+  var Q = (W < 640 ? 0.72 : 1) * (slow ? 0.55 : 1) * (mega ? 1.1 : 1) * 0.42; /* calm: fewer sparks */
   var sparks = [], rockets = [], pieces = [], fallers = [];
   var running = false, lastT = 0, bannerVisible = true, lastAmbient = Date.now() + 4200;
-  var fallTarget = conf.fall === "snow" ? 46 : conf.fall === "petal" ? 24
-                 : conf.fall === "dust" ? 20 : conf.fall === "confetti" ? 15 : 0;
+  var fallTarget = conf.fall === "snow" ? 18 : conf.fall === "petal" ? 10
+                 : conf.fall === "dust" ? 8 : conf.fall === "confetti" ? 6 : 0;
   fallTarget = Math.round(fallTarget * Q);
 
   function pick() { return conf.colors[(Math.random() * conf.colors.length) | 0]; }
@@ -4790,27 +4913,19 @@
   /* opening celebration — timed to land just after the splash */
   function after(ms, fn) { setTimeout(function() { if (!document.hidden) fn(); }, ms); }
   if (conf.fx === "fireworks") {
-    after(520, function() { rocket(W * 0.24); });
-    after(760, function() { cannon(0); cannon(1); });
-    after(980, function() { rocket(W * 0.76); });
-    after(1420, function() { rocket(W * 0.5); });
-    after(1900, function() { rocket(W * 0.14); rocket(W * 0.88); });
-    if (mega) after(2450, function() { rocket(W * 0.36); rocket(W * 0.64); cannon(0); cannon(1); });
+    after(900, function() { rocket(W * 0.3); });
+    if (mega) after(2600, function() { rocket(W * 0.7); });
   } else if (conf.fx === "confetti") {
-    after(560, function() { cannon(0); cannon(1); });
-    after(1050, function() { burst(W * 0.3, H * 0.24, 46); });
-    after(1500, function() { burst(W * 0.72, H * 0.2, 46); });
-    if (mega) after(2050, function() { cannon(0); cannon(1); burst(W * 0.5, H * 0.18, 58); });
-  } else { /* sparkle — petals / snow with golden bursts */
-    after(620, function() { burst(W * 0.26, H * 0.22, 44); });
-    after(1180, function() { burst(W * 0.74, H * 0.18, 44); });
-    after(1760, function() { burst(W * 0.5, H * 0.28, 38); });
-    if (mega) after(2300, function() { burst(W * 0.18, H * 0.3, 48); burst(W * 0.84, H * 0.3, 48); });
+    after(900, function() { burst(W * 0.5, H * 0.22, 40); });
+    if (mega) after(2600, function() { burst(W * 0.3, H * 0.2, 36); });
+  } else { /* sparkle — petals / snow with a soft golden burst */
+    after(900, function() { burst(W * 0.5, H * 0.24, 38); });
+    if (mega) after(2600, function() { burst(W * 0.72, H * 0.2, 34); });
   }
   start(); /* falling layer begins at once */
 
   /* gentle ambient celebration while the banner is in view */
-  var ambientEvery = mega ? 5400 : (info.days > 45 ? 13000 : 8800);
+  var ambientEvery = mega ? 16000 : (info.days > 45 ? 30000 : 22000);
   setInterval(function() {
     if (document.hidden || !bannerVisible) return;
     var now = Date.now();
@@ -4897,7 +5012,7 @@
     var layer = document.getElementById("nyConfetti");
     if (!layer || reduced || layer.childNodes.length) return;
     var colors = ["#ffd23f", "#ffffff", "#f472b6", "#4ade80", "#67e8f9", "#fb923c"];
-    for (var i = 0; i < 42; i++) {
+    for (var i = 0; i < 16; i++) {
       var piece = document.createElement("i");
       var size = 6 + Math.random() * 8;
       piece.style.left = (Math.random() * 100) + "%";
@@ -4906,7 +5021,7 @@
       if (i % 3 === 0) piece.style.borderRadius = "50%";
       piece.style.background = colors[i % colors.length];
       piece.style.setProperty("--sway", ((Math.random() * 110) - 55) + "px");
-      piece.style.animationDuration = (3.4 + Math.random() * 3.2) + "s";
+      piece.style.animationDuration = (7.5 + Math.random() * 4.5) + "s";
       piece.style.animationDelay = (-Math.random() * 5) + "s";
       layer.appendChild(piece);
     }
@@ -4928,7 +5043,7 @@
   }
   function burst(x, y){
     var color = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
-    var n = 46 + Math.floor(Math.random() * 30);
+    var n = 24 + Math.floor(Math.random() * 14);
     for (var i = 0; i < n; i++) {
       var angle = (Math.PI * 2 * i) / n + Math.random() * 0.14;
       var speed = 1.6 + Math.random() * 4.6;
@@ -4944,10 +5059,10 @@
   function frame(t){
     if (!open || !ctx) return;
     ctx.clearRect(0, 0, W, H);
-    if (t - lastBurst > 680) {
+    if (t - lastBurst > 1700) {
       lastBurst = t;
       burst(W * (0.1 + Math.random() * 0.8), H * (0.1 + Math.random() * 0.42));
-      if (Math.random() < 0.45) {
+      if (Math.random() < 0.15) {
         burst(W * (0.1 + Math.random() * 0.8), H * (0.12 + Math.random() * 0.4));
       }
     }
@@ -5009,9 +5124,7 @@
       sparks = [];
       lastBurst = 0;
       burst(W * 0.5, H * 0.3);
-      timers.push(setTimeout(function(){ burst(W * 0.2, H * 0.22); }, 260));
-      timers.push(setTimeout(function(){ burst(W * 0.8, H * 0.22); }, 480));
-      timers.push(setTimeout(function(){ burst(W * 0.35, H * 0.14); burst(W * 0.65, H * 0.14); }, 760));
+      timers.push(setTimeout(function(){ burst(W * 0.25, H * 0.22); }, 900));
       rafId = requestAnimationFrame(frame);
     }
 
