@@ -2155,6 +2155,97 @@
     .kutty-cam .rec-halo{display:none}
   }
   @media print{ .kutty-cam{display:none!important} }
+
+  /* ============================================================
+     FESTIVAL CELEBRATION BOOST — every festival auto-celebrates:
+     garland thoranam / string lights / tricolour bunting, canvas
+     fireworks + confetti / petals / snow, festival glow on the
+     banner, header, logo and kutty camera. Palette + style are
+     set per festival by the celebration script (body[data-fest]).
+     Crisp vector + retina canvas, transform/opacity only, pauses
+     off-screen and when the tab is hidden. No new images.
+     ============================================================ */
+  :root{--fest-a:#ffd76a;--fest-b:#f472b6;--fest-c:#67e8f9;--fest-glow:rgba(236,72,153,.45)}
+  #festFx{position:fixed;inset:0;width:100%;height:100%;z-index:120;pointer-events:none}
+
+  /* garland strands (SVG built by JS to fit each width exactly) */
+  .fest-garland{position:absolute;left:10px;right:10px;top:-4px;height:62px;z-index:6;pointer-events:none;
+    transform-origin:50% 0;animation:garlandSway 7s ease-in-out infinite}
+  .fest-garland svg{display:block;width:100%;height:100%;overflow:visible}
+  .fest-garland .gb{animation:bulbTwinkle 1.9s ease-in-out infinite}
+  .fest-garland .gs{transform-box:fill-box;transform-origin:center;animation:sparkTwinkle 2.3s ease-in-out infinite}
+  @keyframes garlandSway{0%,100%{transform:rotate(-.55deg)}50%{transform:rotate(.55deg)}}
+  @keyframes bulbTwinkle{0%,100%{opacity:.55}50%{opacity:1}}
+  @keyframes sparkTwinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(24deg)}}
+  .g-header{left:22px;right:22px;top:calc(100% - 7px);height:40px;z-index:5;animation-duration:8.5s}
+  .g-card{height:54px}
+  /* room for the garland so it never covers the greeting */
+  .fest-slide{padding-top:clamp(64px,6.5vw,82px)}
+  .fest-card{padding-top:62px}
+
+  /* festival glow — banner, offer card, header, marquee, hero edge */
+  .fest-carousel{box-shadow:0 36px 80px var(--fest-glow),0 0 0 1px rgba(255,255,255,.5),0 18px 44px rgba(43,20,84,.28)}
+  .fest-carousel::after,.fest-card::after{
+    content:"";position:absolute;inset:5px;border-radius:inherit;pointer-events:none;z-index:7;
+    border:2.5px solid var(--fest-a);opacity:.55;
+    box-shadow:inset 0 0 26px var(--fest-glow);
+    animation:ringPulse 3.1s ease-in-out infinite;
+  }
+  .fest-card::after{inset:4px}
+  @keyframes ringPulse{0%,100%{opacity:.32}50%{opacity:.85}}
+  .fest-card{box-shadow:0 34px 74px var(--fest-glow),0 16px 40px rgba(43,20,84,.26)}
+  .topbar{box-shadow:0 22px 48px var(--fest-glow),inset 0 1px 0 rgba(255,255,255,.35)}
+  .topbar.scrolled{box-shadow:0 26px 56px var(--fest-glow),inset 0 1px 0 rgba(255,255,255,.4)}
+  .marquee{box-shadow:0 20px 42px var(--fest-glow)}
+  .hero{box-shadow:0 40px 90px var(--fest-glow)}
+  .fest-slide h2 .gold{animation:gradientFlow 4.5s ease-in-out infinite alternate,goldGlow 2.6s ease-in-out infinite}
+  @keyframes goldGlow{0%,100%{filter:drop-shadow(0 3px 10px rgba(0,0,0,.35))}50%{filter:drop-shadow(0 3px 18px var(--fest-glow))}}
+  .fest-badge{box-shadow:0 12px 24px rgba(0,0,0,.32),0 0 22px var(--fest-glow)}
+  body.fest-mega .fest-countdown{background:var(--fest-a);color:#4a2f00;border-color:#fff;box-shadow:0 10px 26px var(--fest-glow)}
+  body.fest-mega .fest-countdown i{background:#dc2626}
+
+  /* logo festival touch — glow ring, sparkles, mini garland arc */
+  .brand .mark{box-shadow:0 0 0 2px var(--fest-a),0 0 20px var(--fest-glow),0 10px 22px rgba(0,0,0,.22)}
+  .logo-garland{position:absolute;left:50%;top:-13px;width:64px;height:22px;transform:translateX(-50%);pointer-events:none;z-index:3}
+  .logo-garland svg{display:block;width:100%;height:100%;overflow:visible}
+  .fest-spark{position:absolute;width:13px;height:13px;pointer-events:none;z-index:3;
+    background:var(--fest-a);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    animation:sparkTwinkle 2.1s ease-in-out infinite}
+  .splash .splash-logo{box-shadow:0 30px 70px var(--fest-glow),0 0 0 3px var(--fest-a)}
+
+  /* kutty camera joins the celebration */
+  .kutty-garland{position:absolute;left:50%;top:-16px;width:82px;height:26px;transform:translateX(-50%);pointer-events:none;z-index:3}
+  .kutty-garland svg{display:block;width:100%;height:100%;overflow:visible}
+
+  /* diya row (Deepavali / Vinayagar / Ayudha Pooja) */
+  .fest-diyas{position:absolute;right:26px;bottom:16px;z-index:6;display:flex;gap:14px;pointer-events:none}
+  .fest-diyas svg{width:52px;height:auto;display:block;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+  .fest-diyas .flame{transform-box:fill-box;transform-origin:50% 92%;animation:flameFlicker 1.15s ease-in-out infinite}
+  .fest-diyas .flame-glow{animation:bulbTwinkle 1.6s ease-in-out infinite}
+  .fest-diyas svg:nth-child(2) .flame{animation-delay:-.4s}
+  .fest-diyas svg:nth-child(3) .flame{animation-delay:-.75s}
+  @keyframes flameFlicker{0%,100%{transform:scale(1) rotate(-2.5deg)}38%{transform:scale(1.1,1.18) rotate(2deg)}64%{transform:scale(.94,1.05) rotate(-1deg)}}
+
+  /* sharpness: no soft-focus layers anywhere */
+  .install-modal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(3,10,22,.78)}
+  .family-media img{image-rendering:auto}
+
+  @media (max-width:760px){
+    .fest-garland{height:48px;left:6px;right:6px}
+    .g-header{height:32px;left:14px;right:14px;top:calc(100% - 5px)}
+    .g-card{height:44px}
+    .fest-slide{padding-top:54px}
+    .fest-card{padding-top:52px}
+    .fest-diyas{display:none}
+    .logo-garland{width:54px;top:-11px}
+    .kutty-garland{width:70px;top:-13px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fest-garland,.fest-garland .gb,.fest-garland .gs,.fest-carousel::after,.fest-card::after,
+    .fest-slide h2 .gold,.fest-spark,.fest-diyas .flame,.fest-diyas .flame-glow{animation:none!important}
+    #festFx{display:none}
+  }
+  @media print{ #festFx,.fest-garland,.fest-diyas,.logo-garland,.kutty-garland,.fest-spark{display:none!important} }
 </style>
 </head>
 <body>
@@ -3533,6 +3624,17 @@
   (function showFestival() {
     var now = new Date();
     var pick = nextFestival(now);
+    /* owner preview: ?fest=deepavali (or pongal, christmas, …) shows that
+       festival's full celebration; without it, the date decides alone */
+    try {
+      var want = new URLSearchParams(window.location.search).get("fest");
+      if (want) {
+        var occ = festOccurrences(new Date(now.getFullYear(), now.getMonth(), now.getDate()));
+        for (var oi = 0; oi < occ.length; oi++) {
+          if (occ[oi].fest.key === want && occ[oi].until > now) { pick = occ[oi]; break; }
+        }
+      }
+    } catch (e) { /* preview is optional; date pick stands */ }
     var f = pick.fest, year = String(pick.year);
     function fill(t){ return t.split("{YEAR}").join(year); }
     var greeting = fill(f.greeting);
@@ -3541,6 +3643,14 @@
     var dateLabel = (today >= pick.date && today < pick.until ? "Today · " : "Coming up · ")
       + pick.date.getDate() + " " + months[pick.date.getMonth()] + " " + pick.year;
     var art = (FEST_ART[f.art] || "").split("{YEAR}").join(year);
+    /* hand the chosen festival to the celebration layer (garland, fireworks,
+       glow, logo touch, tab icon) so everything celebrates the same day */
+    document.body.setAttribute("data-fest", f.key);
+    window.__mkFest = {
+      key: f.key, greeting: greeting,
+      days: Math.round((pick.date - today) / 86400000),
+      isDay: today >= pick.date && today < pick.until
+    };
     var waHref = "https://wa.me/917845919400?text=" + encodeURIComponent(
       "Hello MK Tech, " + greeting + "! I want the festival offer. Please share details.");
     function set(id, fn){ var el = document.getElementById(id); if (el) fn(el); }
@@ -3589,12 +3699,13 @@
     var confetti = document.getElementById("confettiLayer");
     if (confetti && !reduced) {
       var colors = ["#ffd76a", "#ffffff", "#f472b6", "#4ade80", "#67e8f9", "#fb923c"];
-      for (var ci = 0; ci < 18; ci++) {
+      for (var ci = 0; ci < 34; ci++) {
         var piece = document.createElement("i");
-        var size = 6 + Math.random() * 7;
+        var size = 6 + Math.random() * 8;
         piece.style.left = (Math.random() * 100) + "%";
         piece.style.width = size + "px";
-        piece.style.height = (size * (Math.random() > 0.5 ? 0.45 : 1)) + "px";
+        piece.style.height = (size * (ci % 4 === 0 ? 2.1 : Math.random() > 0.5 ? 0.45 : 1)) + "px";
+        if (ci % 3 === 0) piece.style.borderRadius = "50%";
         piece.style.background = colors[ci % colors.length];
         piece.style.setProperty("--sway", ((Math.random() * 90) - 45) + "px");
         piece.style.animationDuration = (3.6 + Math.random() * 3.4) + "s";
@@ -3843,6 +3954,456 @@
       }, 60);
     });
   }
+})();
+</script>
+<script>
+/* ============================================================
+   FESTIVAL CELEBRATION LAYER — automatic per festival.
+   New Year / Deepavali: fireworks + confetti cannons.
+   Pongal / Tamil New Year / Vinayagar / Ayudha: marigold
+   thoranam, falling petals, golden sparkle bursts (+ diyas).
+   Republic / Independence: tricolour bunting + confetti.
+   Christmas: string lights + snowfall.
+   Garland on header, banner, offer card, logo and kutty cam;
+   festival glow + tab icon to match. Retina-sharp canvas,
+   capped particles, pauses hidden/off-screen, reduced-motion
+   gets the garland and glow without the motion.
+   ============================================================ */
+(function(){
+  "use strict";
+  var info = window.__mkFest || { key:"newyear", days:6, isDay:false };
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var CONF = {
+    newyear:      { a:"#ffd76a", b:"#f472b6", c:"#67e8f9", glow:"rgba(236,72,153,.48)", theme:"#6d28d9",
+                    garland:"lights", fx:"fireworks", fall:"confetti",
+                    colors:["#ffd76a","#f472b6","#67e8f9","#a78bfa","#ffffff","#4ade80"] },
+    pongal:       { a:"#ffb224", b:"#f97316", c:"#22c55e", glow:"rgba(249,115,22,.5)", theme:"#ea580c",
+                    garland:"marigold", fx:"sparkle", fall:"petal",
+                    colors:["#ffb224","#f97316","#fde68a","#22c55e","#ffffff"] },
+    republic:     { a:"#ff9933", b:"#ffffff", c:"#138808", glow:"rgba(255,153,51,.48)", theme:"#c2410c",
+                    garland:"bunting", fx:"confetti", fall:"confetti",
+                    colors:["#ff9933","#ffffff","#138808","#ffd76a"] },
+    tamilny:      { a:"#facc15", b:"#22c55e", c:"#f97316", glow:"rgba(34,197,94,.48)", theme:"#15803d",
+                    garland:"marigold", fx:"sparkle", fall:"petal",
+                    colors:["#facc15","#22c55e","#f97316","#fde68a","#ffffff"] },
+    independence: { a:"#ff9933", b:"#ffffff", c:"#138808", glow:"rgba(255,153,51,.48)", theme:"#c2410c",
+                    garland:"bunting", fx:"confetti", fall:"confetti",
+                    colors:["#ff9933","#ffffff","#138808","#ffd76a"] },
+    vinayagar:    { a:"#ffb224", b:"#ef4444", c:"#f472b6", glow:"rgba(239,68,68,.48)", theme:"#b91c1c",
+                    garland:"marigold", fx:"sparkle", fall:"petal", diya:true,
+                    colors:["#ffb224","#ef4444","#f472b6","#fde68a","#ffffff"] },
+    ayudha:       { a:"#ffb224", b:"#2dd4bf", c:"#f472b6", glow:"rgba(13,148,136,.5)", theme:"#0f766e",
+                    garland:"marigold", fx:"sparkle", fall:"petal", diya:true,
+                    colors:["#ffb224","#2dd4bf","#f472b6","#fde68a","#ffffff"] },
+    deepavali:    { a:"#ffd76a", b:"#f97316", c:"#ec4899", glow:"rgba(249,115,22,.55)", theme:"#7e22ce",
+                    garland:"marigold-lights", fx:"fireworks", fall:"dust", diya:true,
+                    colors:["#ffd76a","#f97316","#ec4899","#a78bfa","#ffffff","#ffb224"] },
+    christmas:    { a:"#ffd76a", b:"#ef4444", c:"#22c55e", glow:"rgba(220,38,38,.48)", theme:"#166534",
+                    garland:"lights", fx:"sparkle", fall:"snow",
+                    colors:["#ffd76a","#ef4444","#22c55e","#ffffff","#67e8f9"] }
+  };
+  var conf = CONF[info.key] || CONF.newyear;
+  var mega = !!(info.isDay || (info.days >= 0 && info.days <= 2));
+  if (mega) document.body.classList.add("fest-mega");
+
+  var root = document.documentElement.style;
+  root.setProperty("--fest-a", conf.a);
+  root.setProperty("--fest-b", conf.b);
+  root.setProperty("--fest-c", conf.c);
+  root.setProperty("--fest-glow", conf.glow);
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) themeMeta.setAttribute("content", conf.theme);
+
+  /* ---------- garland builder (crisp SVG, sized to its host) ---------- */
+  var uid = 0;
+  function garlandSVG(w, h, mini) {
+    uid++;
+    var id = "fg" + uid;
+    var type = conf.garland;
+    var wire = type === "lights" ? "#1e293b" : type === "bunting" ? "#475569" : "#15803d";
+    var s = '<svg viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true" focusable="false"><defs>'
+      + '<g id="' + id + 'f0"><circle r="8" fill="#f97316"/><circle r="5.6" fill="#fb923c"/><circle r="2.7" fill="#fde68a"/></g>'
+      + '<g id="' + id + 'f1"><circle r="8" fill="#facc15"/><circle r="5.6" fill="#fde047"/><circle r="2.7" fill="#fff7d6"/></g>'
+      + '<g id="' + id + 'f2"><circle r="8" fill="#ec4899"/><circle r="5.6" fill="#f472b6"/><circle r="2.7" fill="#ffe4f1"/></g>'
+      + '<path id="' + id + 'l" d="M0 0Q8-7 16 0Q8 7 0 0Z" fill="#16a34a"/>'
+      + '<g id="' + id + 'b"><circle r="10.5" fill="currentColor" opacity=".26"/><rect x="-2.2" y="-10" width="4.4" height="5.5" rx="1.2" fill="#334155"/><circle cy="1.5" r="4.8" fill="currentColor"/><circle cx="-1.5" cy="0" r="1.5" fill="#ffffff" opacity=".92"/></g>'
+      + '<path id="' + id + 't" d="M-8.5 0H8.5L0 16Z"/>'
+      + '<path id="' + id + 's" d="M0-8.5L2.1-2.1L8.5 0L2.1 2.1L0 8.5L-2.1 2.1L-8.5 0L-2.1-2.1Z" fill="#ffd76a"/>'
+      + '</defs>';
+    var swags = mini ? 1 : Math.max(2, Math.min(6, Math.round(w / 270)));
+    var sw = w / swags, sag = h * (mini ? 0.52 : 0.6), top = 3;
+    function pt(x0, t) { /* quadratic swag point */
+      var cx = x0 + sw / 2, cy = top + sag * 1.72, u = 1 - t;
+      return [u * u * x0 + 2 * u * t * cx + t * t * (x0 + sw),
+              u * u * top + 2 * u * t * cy + t * t * top];
+    }
+    function item(x, y, i, scale, angle) {
+      var tr = 'transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')'
+             + (angle ? ' rotate(' + angle.toFixed(1) + ')' : '')
+             + ' scale(' + scale + ')"';
+      if (type === "lights") {
+        if (i % 5 === 4) return '<use href="#' + id + 's" class="gs" ' + tr + ' style="animation-delay:-' + (i * 0.37 % 2.3).toFixed(2) + 's"/>';
+        return '<use href="#' + id + 'b" class="gb" ' + tr + ' style="color:' + conf.colors[i % conf.colors.length]
+             + ';animation-delay:-' + (i * 0.29 % 1.9).toFixed(2) + 's"/>';
+      }
+      if (type === "bunting") {
+        var fc = ["#ff9933", "#ffffff", "#138808"][i % 3];
+        return '<use href="#' + id + 't" ' + tr + ' fill="' + fc + '"/>';
+      }
+      if (type === "marigold-lights" && i % 2 === 1) {
+        return '<use href="#' + id + 'b" class="gb" ' + tr + ' style="color:' + conf.colors[i % conf.colors.length]
+             + ';animation-delay:-' + (i * 0.31 % 1.9).toFixed(2) + 's"/>';
+      }
+      return '<use href="#' + id + 'f' + (i % 3) + '" ' + tr + '/>';
+    }
+    var i, j, n, p;
+    for (i = 0; i < swags; i++) {
+      var x0 = i * sw;
+      s += '<path d="M' + x0.toFixed(1) + ' ' + top + 'Q' + (x0 + sw / 2).toFixed(1) + ' '
+         + (top + sag * 1.72).toFixed(1) + ' ' + (x0 + sw).toFixed(1) + ' ' + top
+         + '" fill="none" stroke="' + wire + '" stroke-width="' + (mini ? 1.6 : 2.6) + '" stroke-linecap="round"/>';
+      n = mini ? 5 : Math.max(6, Math.min(10, Math.round(sw / 36)));
+      for (j = 0; j < n; j++) {
+        var t = (j + 0.5) / n;
+        p = pt(x0, t);
+        var ang = type === "bunting" ? (t - 0.5) * 46 : 0;
+        var sc = (mini ? 0.52 : 0.95) * (0.9 + ((i * 7 + j * 3) % 4) * 0.09);
+        if (type !== "lights" && type !== "bunting" && j > 0) {
+          var lp = pt(x0, t - 0.5 / n);
+          s += '<use href="#' + id + 'l" transform="translate(' + (lp[0] - 7).toFixed(1) + ' '
+             + (lp[1] + 3).toFixed(1) + ') rotate(' + ((j % 2 ? -24 : 18)) + ') scale(' + (mini ? 0.5 : 0.9) + ')"/>';
+        }
+        s += item(p[0], p[1] + (type === "bunting" ? 2 : 5), i * n + j, sc, ang);
+      }
+    }
+    if (!mini) { /* hanging thoranam strands at each junction */
+      for (i = 0; i <= swags; i++) {
+        var hx = Math.max(13, Math.min(w - 13, i * sw));
+        var len = h * 0.8;
+        s += '<path d="M' + hx.toFixed(1) + ' ' + top + 'V' + (top + len).toFixed(1)
+           + '" stroke="' + wire + '" stroke-width="2" stroke-linecap="round"/>';
+        for (j = 0; j < 3; j++) {
+          s += item(hx, top + len * (0.34 + j * 0.27), i * 3 + j + 1, 0.82, 0);
+        }
+        s += '<use href="#' + id + 's" class="gs" transform="translate(' + hx.toFixed(1) + ' '
+           + (top + len + 7).toFixed(1) + ') scale(.85)" style="animation-delay:-' + (i * 0.43 % 2.3).toFixed(2) + 's"/>';
+      }
+    }
+    return s + '</svg>';
+  }
+
+  var garlands = [];
+  function addGarland(parent, cls, mini) {
+    if (!parent) return;
+    var el = document.createElement(mini ? "span" : "div");
+    el.className = (mini ? "" : "fest-garland ") + cls;
+    el.setAttribute("aria-hidden", "true");
+    parent.appendChild(el);
+    garlands.push({ el: el, mini: !!mini });
+  }
+  addGarland(document.getElementById("topbar"), "g-header", false);
+  addGarland(document.getElementById("festBannerWrap"), "g-banner", false);
+  addGarland(document.getElementById("festCard"), "g-card", false);
+  var mark = document.querySelector(".brand .mark");
+  addGarland(mark, "logo-garland", true);
+  addGarland(document.querySelector(".kutty-cam"), "kutty-garland", true);
+  if (mark) {
+    [["-7px", "-7px", "0s"], ["calc(100% - 6px)", "-5px", "-.7s"], ["calc(100% - 4px)", "calc(100% - 8px)", "-1.3s"]]
+    .forEach(function(pos) {
+      var sp = document.createElement("span");
+      sp.className = "fest-spark"; sp.setAttribute("aria-hidden", "true");
+      sp.style.left = pos[0]; sp.style.top = pos[1]; sp.style.animationDelay = pos[2];
+      mark.appendChild(sp);
+    });
+  }
+  function buildGarlands() {
+    garlands.forEach(function(g) {
+      var w = g.el.clientWidth, h = g.el.clientHeight;
+      if (w > 30 && h > 10) g.el.innerHTML = garlandSVG(Math.round(w), Math.round(h), g.mini);
+    });
+  }
+  buildGarlands();
+  var resizeTimer = 0;
+  window.addEventListener("resize", function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(buildGarlands, 220);
+  }, { passive: true });
+
+  /* diya row for lamp festivals */
+  if (conf.diya) {
+    var wrapEl = document.getElementById("festBannerWrap");
+    if (wrapEl) {
+      var diya = '<svg viewBox="0 0 60 46" aria-hidden="true" focusable="false">'
+        + '<circle class="flame-glow" cx="30" cy="15" r="14" fill="#ffb224" opacity=".34"/>'
+        + '<path class="flame" d="M30 1c6.5 8.5 6.5 15.5 0 20-6.5-4.5-6.5-11.5 0-20Z" fill="#ffb224"/>'
+        + '<path class="flame" d="M30 8c3.6 4.8 3.6 8.8 0 11.4C26.4 16.8 26.4 12.8 30 8Z" fill="#fff3c4"/>'
+        + '<ellipse cx="30" cy="25" rx="24" ry="4.5" fill="#92400e"/>'
+        + '<path d="M6 25h48c-3.5 11-12.5 17-24 17S9.5 36 6 25Z" fill="#b45309"/>'
+        + '<g fill="#fde68a"><circle cx="19" cy="33" r="2"/><circle cx="30" cy="36" r="2"/><circle cx="41" cy="33" r="2"/></g></svg>';
+      var row = document.createElement("div");
+      row.className = "fest-diyas"; row.setAttribute("aria-hidden", "true");
+      row.innerHTML = diya + diya + diya;
+      wrapEl.appendChild(row);
+    }
+  }
+
+  /* festival tab icon — same MK mark, festival ring + garland dots */
+  (function festIcon() {
+    try {
+      var link = document.querySelector('link[rel="icon"]');
+      if (!link) return;
+      var img = new Image();
+      img.onload = function() {
+        var c = document.createElement("canvas"); c.width = c.height = 192;
+        var x = c.getContext("2d");
+        x.drawImage(img, 0, 0, 192, 192);
+        var grad = x.createLinearGradient(0, 0, 192, 192);
+        grad.addColorStop(0, conf.a); grad.addColorStop(0.55, conf.b); grad.addColorStop(1, conf.c);
+        x.lineWidth = 13; x.strokeStyle = grad;
+        x.beginPath(); x.arc(96, 96, 86, 0, Math.PI * 2); x.stroke();
+        for (var i = 0; i < 9; i++) {
+          var ang = Math.PI * (1.08 + i * 0.105);
+          x.fillStyle = conf.colors[i % conf.colors.length];
+          x.beginPath();
+          x.arc(96 + Math.cos(ang) * 86, 96 + Math.sin(ang) * 86, 10, 0, Math.PI * 2);
+          x.fill();
+          x.fillStyle = "#fff7d6";
+          x.beginPath();
+          x.arc(96 + Math.cos(ang) * 86, 96 + Math.sin(ang) * 86, 4, 0, Math.PI * 2);
+          x.fill();
+        }
+        link.href = c.toDataURL("image/png");
+      };
+      img.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAmJUlEQVR4nO2debhdZX3vP7/3XWsPZ58hJyEDYxiCQAaghYDp9d7YWylq1aePGhxRRFCex/be1ulapfcQEahFrd7etiqKWsUKUW+rVYpDIYUKKgiYCQhDCIGQhCScee+91np/94+19jn7nAwkOXtYJ2d9nucl4WSfvdde6/t93+87rHcJLUOFlddY5m1U1qyJxn68apXt3TbnLDy3kCB4uYo5Q0RORp1FOQcRC9q6w8xoIAKqEcLDiIlUdYuoexTfv4/QPL33hN2bJmuBnYuFtddEIC256NL8j+gzrLzLsHZtWPvJ7AuuOAGPVynyCnAXoJwuxhQQE79AXfJHtN93zJheiLG1v8R/qkOdKyNsBvMrQe8h5Gd7fvWVbWO/tHKlx9pXOljtmnpszXvrPsOqjVJzeOnC987P+/a1Grk/VvT3jZfrAsBFidCdohJ/WdHkuGpnLGN6U6vRklpd1IARMRYSc7iwOijInWLNP1eC6MfDv/zqDiBuFdYs1mYZoRkGEFatMjXh9664fKmKebfgLhWbm48q6gJwGgGKYJLjaEFrlJEiFFAUBwhGrBgfRNCoukMx3xR139h7783rgcQIaxwNzsONFd3KlV4t6vSuuHwpYj4I+g6xfk6jAFwUgVAn+oyMGokZFIy1Yn00Cqogt6Duc2NGqNNYI2iUCCU2pmhpxTvn5chfDfJ+sTanYRVUw7gzm4k+45DQuPMsnng5NIqqoF+qUvnU8L3f2gkqiZSm3BpMPWOvWmXjAxGdveKyy3Oaf1Cs96dolNOgEoEqIl580BkZh4JKohnVoBKhUU6s96c5zT84e8VllycjRJpob0pMTZRJczTnd956nOY7bsbzLx6LOiJZzMloFIqqq0UjwuAOqYxcvvvB7zw31Uh0pC2A0NdnWLs27F1x2cWu0HE/1rtYg3KIRprFnYwGI4hYNFINyiHWu9gVOu7vXXHZxaxdG9LXd8SV7RH8Up+hD1i92s1++WV9GHuNqtZq/bpJq0z/GY2kTleqEcZaEQEXXbPnvq+vpq/PsBoOd7j0MFXaZ2ofMPvll31Z/MKVrjoaJZ2SbMw+o4WoA1GTK1oNyjftue/r74t/Pq7RQ+EwDBC/cc8r3t5rg8IXsfYSjSoBiHd475OR0TAUNBSb94mi2yK/fFX/Pd/eezgmOEThxrGn5+ebe0yQv0O83HINRsO4p56R0WZUQ/GLnobVXzu/cnH/H5zef6hx6FBii9Qyv6l6N4nnL9dgpIrg1SbzspKVthbB02CkKp6/3FS9m1i92tEHHEIF/9ItQDwFHc264F1fNl7uSg0rWc2fkU5UQ/HyngurN734q398X027B/uVgxtgZZ/H2tVh7/J3XGNynX0uGAlA/IYedEZGQ9HA+B2+qw6t3vvrW66pafhArz6wARL3dJ/3zous7/9EozBEyMb3M9KOokRiPS8Kgj8ceOBbPz1YS3AgMRvAlS5863xfcw8jMg+NNBvqzJgeqEOsoLozkOo5w7/8zg4STU9+5f4FvWqVQJ/xnf9Nsf58XOQy8WdMH8TgIifWn+87/5vxvSmr9lvZ7yvqWqd3+eOXip+7SMNyEn1S0NvPSlYOtQhWw3Iofu6iWcsfv5Q1a6L9LZ6b7AqBPulZtrlHimYjYubhHDRi1WhGRutxGAPqduqoW9y/7vR+WF1zCTBZ2KtWxTNoBblWbH4BUaT7vCYjY/pgiCIVm19AQa6F1S7W+DjjLUBfn2H1au06/x0vs2LWg8tuVcw4GkhqfOMidUsH77/lMfr6hNWrJ0WbjRsFUIN+XDzPQ1XJxJ8x/RFUVTzPM+jHAU20DtQM0NdnWLPGzb7w0rPE2LdoWHXJDS0ZGdMfEaNh1Ymxb5l94aVnsWaNS+4hIF7ScBcGCF0UXSF+Pq/Vcohp0nKHye1K1s5kNB/BaSS5XN4FlSuAD3EXFnC1jK+d566a63n+esTMTbZxaZ4sBYciCIpm/YyMlqCIAXW7wjBYOvTQml2AGFb2WQAr3uvEy8+LJ72aKkjVEKMO0RCTGCAjo9kILnLi5edZ8V4HwMo+a5i3MR4Ttfpm1CXjo3qgN5kqqpFKxylz1p901X//h3mvPee74tsRVJv6oRkZY/JSp1h9MwDzNsZblXQsX7XAV3+zCJ1NG/0RnIaYjlOOWXf21676qhsNrDe/q7LtpjuXPHPTne9FnT/2yoyM5qCIiCpDgQSnj/x6zfMGIKf+Rcb6nTgX0SwBJlFn9sVn/6erBLb87N6OoYe29h73lhWP5ud1bdUw6RNkZDQPwbnIWL8zp/5FUBsGdW4lAIqi2qzlGYpCdeuuufm5XRUA21OsVnYP5sPhSrcI4BILZCUrTSkKigJjmvc4732+av8KXIhKbWIsfk2DEQy66+cbXl1YeOfO49624tHKrsH8Y5+49c3Bi6PzxKM2IpSR0TwEgwtRdAXnvc+X3vMvWerU3A+Sb5LwJ6KAoPkFPU+Ew5We8MXyXLHJTzMyWoIAWjHizvdU5TTE5JMRoOaLMA45Un72xUWIkNX8GXVoXT9QmqcLVcTkVfU0z6k5xxiDusgltzw2l3gCDLE4UMHF/58xg6lVvYokgyHxLvqm7t8a+3lOjLHO6TkeRMtQ05L0U3cAUL8Qr5WfnZFGFIeIb0fmvvbsH+XmdA7s/MEDr6nuGTmuKQmh1iEmWuYBi0CTxxJlVXFG23DHvvXlt57256+/Pxgpe93nnLL9kU/80//QctBdi80N+yTR5HkWLPJQdePjRBkZLUdRRHxbnvsHZz8xuGlbT/DiaG72ikU7c70dO8vPvtjd+FYg0buqM4KcEz+kLlv+nNEWBEFdNSpsvfnOFR1nHTcwe8WZu57++n8sruwYOElsMwZJxKiLEOQc6fndSzQbhMxoO0mlXHrZsQ/Yzvzg4LqtKzRweUxigMZ3hEHASxaiZQkoo/0IDD3y3HkojD1ipVb7N0OfWrshJiMjJYiXbF7VovtEMgNkpAtt7S4kXpZ9MmYy06MFqHXSRUDG+0MKyQo/bc6MYcb+Sc61iS/H2HkfuxTKtLke3rRoAIwBVbQcoEEETsdOrngWyfvgGXBu2jRosXjig1UV3DQ5bhEwFqIQRipCGMjYOIox4OeUfF4RC+6gO/Ong3RHIIlV7gZHkJyHf9IcCmcejz2mC1RxIxUqjz5H9alduP5hTEcePEuynWPqEAErEDoYrhpCF8ddzyhF3+EZiGo1aAoxBsJQGBwQurodi5cFnLkkoKPkEIEXdloe2eCzdYtHtSJ0diX92ZR+HwAvrccmRnDVEJzS9Zpz6fqDpeROnY/pzI8ZA1W0EhJs283wvZvp/8H9uMFRTKmARukygWeUcmgYqRi6CxHnHD/C/K4AgB2DPo/uKLB72NKRdxQ8R+jSlR+sheEhobvHcck7R/i9lWVOOCmkUBxXkCoMDRqe3Ozxs9s7+MmPixgDuZymtU5Cus99U/o8YARXDvBmdzL3T19N6cJFaBDhKgE4N1ajSPJayflIwaf61E52/Z/bKa/fhukqQEpMYI2yd9TjxJ4q71+xizee/SKnz6ng5eLjC6uGzbvzfP+3s/jSvXN5pj9HbzEkSokJrIXBAWHZuVX+7GMDnLooYLQsVCsyQdhCHI8KBcXPKffeXeALn+5mzwuWQoemMhKlzAAKxuBGKuRPnc+Ca96MN6cLN1ROwucBBKGKRoop5kBg1xduZ/DfHsL2luI+g7RDSHEv0BrlxVHL688c4ItveZpjjylD1UBoxnK/EcBzkHNsf6HAVbcu5IePdDOrGCUmaFOPUsHzlb17DK95wyh//hf9KDA6Ilh74NPqXNwadHUpL+wy/O8P9/LEZp+OksOlxNQ1pPucN6bHAAJEiviWY294G/lFC4gGy4h3iEPDkSI5i4YR2z9xK+VN27DdRTRsT0vgGWXPkMf7V7zAF9+5BQJDWDUYo+OjJYwNbuGcxK2C77jqWyfzpXuPYXZn2LY4ZD0Y7BfOWhZywxf24HlQrcYtwqEQhtDdo2x+xOOjfzKbMIh/N019gnQtgBPBlav0XvrfyJ95/OGJH8AKGkSI77Fg9SoKZx1PNDB6eO/RIIwoQxXLy08Z5nNv2oarWqLA4Nl4yNYWweuJiy0S17ZWiQKDq1o+96ZtvPyUYYYqFiOtV4z1YLgfTlkiXH3jIDlfCYJDFz+A58FAv3DW0oDL3jfE6Kikbslleg5HQMsBuVPm0XXRMtzgEQrXCFoNMR05Fqy+pI0mEFSVz77uWTqKIRrEcUgBU4Jfb4LrbhGuu0X49ab4Z0rcX9BA6CiGfPZ1z7Zlk27rwUi/csISywf/OmBOV4VyRTBHcApjExj+8HWjnHZ6SHm0TYn0AJgU7FUBKGIErQaULjht6qM4RtByvQmOIxoYQbxanm5uscYxWBFeuWiQFacPEY1arFUc8UNmP/I14cK/NFz9beHqb8d//8jXBPHjp7hZq0SjlhWnD/HKRYMMVgRrXGuO3VOG+x0LlwhX3JBjXtcolfLh1fyTiSIodTou+L0KlYpgTPv1ViupaQFUFcl5FM45GZxDplpN2HoTvIXCmccT9Y8itvm3fwoQhcKrTh9GfIeqEDkwHfDFO4TP3Cbki1Dqjku+CJ+5TfjiHYLpiAevVAXxHa86fZgobMFt05oMdfbDwiWG9/xVga7OCFutIEdS9dchAlEknHNelVxOU9YHaL8JAdBqhO3pIHfCHLQaNqadnGyC+jjUxO/jnGCtcv4JwxDF38NYKA/D5+8AW4pNEkRxEeKfff6O+DWmVttGwvknDMeth5OmHnOc+ZWFiw3vvSFPvsMglYC8jaZcX4hAtSKcuDCkt9cRVJNQ127daYoiEGgykNzguq5mglLNBK2LQ74dl45YGBmCXYMClglLH5wCNv63kaFkLXxC/B7NLeOxx/DeT+colITqFGPP/jCmtvwjPSU1EaipTDDBW1vWMQ6icTNrBB2dMLdLIZrocyNAFP9bR2f82v29RzMYq/mXWN776TyFjlj8pvkb5KSClBhAkv8KRpq0Q24LTWBEiULh/mc6IGkFXASFEvzZxRANx/WPb+OixD/7s4vj14zNmFrl/mc6iEJpylDowcQvKFX1CDHTYVHnEZOqCGRQfIlvAm0K9Sb4ZNIn6B9BrDC+hnfqRVGs5/jZ5hJaNYgo1oAbgasuVj58iVIZheGBuFRG4cOXKFddrLgRsElU0KrhZ5tLWM8l56RBRRVr62PP/mp+xWkzNmdrv87qS3qWQ8fXhZwYAmr5vAmMdYzzLPjkW3j+L2+lvHEbtqdxM8ZRJHTlHHc93sm9j3fye2cOEA17WKtoADe+R7nkAuUn62Jx/eEyZfkS0NG4SY4iwZZCfvFIN3c93klXzhE1MApNrPmLFDpoXeyZrME2k6obYhTwxeCLoULUvMa33gTXNscEJHXnh35wLD9fOEzBj2ORNYobhuVnwfKzEwUE4IbjTmLkBPGVkVHLh35wbN0d4Y05FxPE/9ctFn8KSVUEqlUJndZrfvKcYIK3UlicxKEGjQ45hc58yH1PFfngd4/H5BzWd4RRvAFfNAphf1yiUUAgjATrO0zO8cHvHs99TxXpzIfJiNHUj2nCaE/bxN9ufU0sKZqTqxXFYui08XZgTaV+nuDat5FffAJh/yh4jZkeCZwwqzPkS7/s5Q1/fwrbBz28rhDjx30CkxRrwPiK1xWyfdDjDX9/Cl/6ZS+zOkMC15hnhhgPhsZq/o621fzt19ek89Lcr3tkKEpeLN0218zeQEydCY699m0UFp/Q0BnjyAmzihE/3NDFBZ9dxHX/uoBNz+cJAVNwmIIjBDY9n+e6f13ABZ9dxA83dNUthZ4iWpvhbb/404iXmnnp+vXBxCbIiaXbCgNRlaY+u3WSCbZf/e2G9gmiCGYVI3YPW67+4Xw+/bNjOGN+hfldIQA7Bj0e3ZFncNRSzLtY/BE0woHjmd/jik+nQPyTH8HVZlLVCZ6MongidNtca03wqbc33gQuntUtlOL1/Q9tK1J7W89A0Xf0lkKiZN1QI6jv8F5xYwrEn0JSGYHqURgzQe15CU1jkgnG4lCDJstUGbu5pZRzzCrGpVS7NdJJwxrkieIvZeI/AKkcBZpM600Q1JmgNjpU++TGFKdK5OLiGjgJB/WjPWkUf7v1NbGkvgWo0VoTmDoTvCNpCUZaspR6Skzo8HopFH/6SMdy6IM3AGO01QRn1eKQbf85OkCZ0OG9sZTOhW0pOE/1Zdq0ADXaZoLrai3BcF0cSguaiN+xcKmtE7+mS/wpZFr0ASbTPhO8fTwONbhPMJVibE38Hlfc2Jly8bf/fE04d03+tk2jPSbIJy3BieNxqM3Ed5opJ08L8aePaWsAaKcJ3p6YYLgtW67UMBYqI0r3bMO7ry9RLGXiP1zMhD2t01AOk7aa4KwTiV6su5+ghcUYpTrqKHbCu68r0T3bUBmdBuJvt74mn8d2n49G0DYTXN+eOGRsPLRZKAlX3NjFycs8ysPTQPwp5KgwAKTBBK2JQ7H4lUIJrrixi4VLPYb7M/EfKdNyFOhA7NcEzXLCfk3Q3N0mjFWqZbeP+G2zVnQ15dy1W1+Tzmn7D6FR8o+ZYAKT7CjdrBWvE0zwTgqLT2zo/QT1RSxUypAvGa64sbvp4leNH53e6G0M262vyWVazQQfKgp41tAZgFYDJOfRtGcQ7ccEcce4cY2rMVAdVQodcGULan7nwM8JQSWOWw3d0Lbd+pp8btt+BE1xgII1yEiVndd/L97+pOA374EZdSY4rmaCBk2WxbFHKZSEKz/T/JrfRZAvCCMDyi2fHKQ8FPcvGteItltfk85vo75W6nCKFHxG12/huU98EzdcQQq5FpigwHE3XEphSb0JjozxDm/rxJ8rCOVhx1c+3M+TDwfki4Km40E7TeHoNQCAU2xPifKGrTz38X/EjZRbYIJq0hJMzQTj4jctF/9NHx5gy/qQ0iyT2md7NYqjMwLVoWGI7SlS3riV5/6iVSYIDmCCw4k9ri01/00fHuDpdQGlHnBNebJOu/U1OQK1/xiaqX9Q0MBhuzsob3imzgSt6hO867A6xuMdXsOVn+lprfg/FIu/o0eIApp2PdJUju4IVIeGDttTb4JKi0xQ4Lgb3pW0BAefMZ4Qez7bAvE7yBXrxL8+oNQjuLA5n5dGjvoIVP/eY3Fow9Y6E7SiT1BvgqH9xqEJoz0tEL868HwoDzq+8qF+nl5XpdQDUdi665GGMmNagBoaRokJnm5hn6DeBCfts2yifnlDS8Sv8WcaI3ztL/p56rcBpVlCNINq/hozzgBQi0OlNpng3RSWLCTqHwFr48w/VvPPYuFSv/kzvBJHn+99ZpDHfxPQ2TszxQ9H6UzwBA7wORqEccd4/dM897FvtL4lWHwSDA4RVKHQ0Vrx5zuENTcM8J/fHaHULUSBtv16tKvMqD7A5M+ZEIdabIITPv0u7Bknk/NCrvyb3paL/541I3T2Ci6qnfN2X4/2lBkZgeqZEIdaZALKFVypi5P63sSVX5jDwiUeIwMtFv9sM/4kmhnMjDcAkIwOdSQm+HpTTSAooc3hlYd4w7F3snCxZWSweev5Dyz+ZtXw04sZHIEOFoeaYwJBCfHIUeWPCj9gvtvG6Kg9oiewHwr7in+Yrtn1sQde+lo08pq8VNxqQwRKwW2Z46UJ51s59M93gcN0lxhd/zTP/q/GmmCC+HP/wnzZTlmKyVPTG0+9+G+7YYC71wzTOdsQhod3TZpxXGkqWQSaRNwSdDC64Wme/V9fa4gJ9hG/2U6ZAobm9DMmir+fu28bprPXzNihzoORRaD9FA0jvCQOTdUEsfj9top/PPZMz+vRzJK1AAegfnToSE1QE39RRnht7l+Yb55rg/iz0Z6DkRngINTi0JGYQFACcsw2L/Cm3D8xz+ygQjETf8pI2cZY0NhmN3nPKRyTBhG2u0h5/Rae/ejNh2wCh8Gnyu97P6UkQ1TJIa0Q//UvcvdtQ3HsCRtwTZpxsCkqWQtwCEyIQ4dggrj297nQ/wXzzfNUWhV7rn8xrvl7zYxa0jwVMgMcIhPi0EuYIMRjjrzAGXZj6zJ/TfxZ7DksslGgwxwdik2whWc/+tX9msDgCNXnZPsUeSnjmlTHHDD2HPFoz/S7Ho0oWQtwmMQmqMWhfU2gCFYijjfP4NQiTRDR/sWf1fxHwoxdDj2VEneMS5TX72uCCEtRhpkle4lovAEmiP+6OvGHzfmuDafd+ppUsgh0hGVsAd36LTz7ka9OuNFe0ObX/Nft5e7bBpMOb3Y9jrRkEWgKjMehLTz7ka9MaAka/UDvfcVfiz3NEOnMITPAFJnQJ/jIV2FkhGq+m4GohMGhDbDCgcXfgC8ww8kiUCPj0IYtbP/olykPO3b4J2NcMGUD7Df2TFjPn12PqUWg9h/DUXG+ax3j0XVP8/xHvsRTg8ei+QJER15N70/83bOTzJ9dj4aUo+75AJNp5bG7MEJ6Ogk3bOb+D/2ILYMLKBbdEe2vWS/+W6/by923xh3eMMyuRyNL1gdoMLU4NLp+C2v+/FGGhiyez2GZoLZUJVcUbrt+D/fcOkDnbJM0Js2Q5cwl6wM04fhd6CjO8tn24It894bd5IsGP5fsvfMSX7HWse2Za7nrlkHu/qdBuuZMvoc3ux6NKlkL0CSiUOmc7fPwv4/w9x/YwdCeiK7ZBjGxyF0E6uKWwTnGhjOL3QbPh1s/tZsf/u1eSr1mKt2IjJfAa4rJj4RWVTgtxIWOQoew6Z5RvnD587z6/T0sXdlB5+x4C4jagydE4udxlYccj/5ilNu//CJP/qZMR3e8Wj3+T6NnFl6Co/B67A8vFUcBHK1n3EVKR7cwuCfk29e8wDEn+iw6r8Bpv1ugZ55FFSpDjqd+W+Hx+8s891gVhfjhFBMyf1qu01RJ1/do1gM2M+pwEXi+4OeE/p0h935/kPv+eRBj41pdnRKF4OeFXFFAyCa5WkRmgBZRG9nxfMHPy9jPYgSROBJpSqLBTCGLQC1GFXQ/tXv7j+xANHxVU4Pfb2pko0AZM5psFChj/zSj772/aYw2k0WgjJcgi0AZGUctmQEyZjRZBMpoMem6BlknOGP/zJDr4aXgGIDmn++Mw2OG6D+LQBmtJl3XIOsEZxyYFi9AbQdHtwFUUZfUOOmqeNJNcq5cVL9e6ejES803bPB23KqK5Hy8jjzhi0OItUf/1WwUyWrUjg4hl2/waattg5+SRHp0tgAiaOjwZnVSOH4uGgTIDGjOG4UIhFU47iTo6YUw5Kg9f0enAWo06yEPM4Sx5dlHMSkxQC2nK3oke4gc8G3r3+8ov5KNRuJ7lRtpgEa/XyNIxzCogvEMwe4BRrZsp3fBHMJgBDnSdlcV41uC3QOMbtmOyflodqfJIaMKuRxsfVLZ8wJ090wtBqlCrgBbn3Ts3aUUO8Cl5FKkZ2c4EVylSv+vH0GsmZJWVRWTzzG4cQvVHXsxvo3PeLu/4zQp6sD34YXt8Og6R64wtZpbFayFB+9TXCUxUgq+J5qaCATqFFPIsffuhwkHR2ITHClOEc+y567f4KKo7oxnHCoioBHc8zOH5x3exl6TsRaGB+G+uyJsYWrv1WjSszGWOmwxx/BjW9n5g3vwejpx4eHfGa5RhNfVwcCDj/HCT3+F11lExzbWScH3nCYlipRil/Ift0esu1/p6j6ybU7DALpnwe3fi3hqk1Lo0Lo42v6SmhYAQJ1iO/I8/Q/fZ3DdE/g9nehhmEAjh8nliEYqPPFX38RVAsSk6itOK4yBagU+vzpgZBhy+cMzQRhAdy9sfEj5+udDCiXG9kJKC+lSh1PE84iGRnl89Vep7tyD19OJRtHBR4c0eYBdMY94hic+/U0G1z2JLRXQw3iye8ZEXATFEmx+yPG3nwywFoodcYf4YEJ2DqIwFv8Lz8ONHw8YHlSslz4DSPHE5drug5iMGEM0WiZ3zCwWXf0eZr/yd3BBiBut7CNoMYLJ5zDFPCOPPcPma29m4DeP4nWXMvE3CGthqB+WLTd86Dqf0840jI4o1cq+ed5aKBTBz8Evfu747NUBe3YqhVI69zpKpQEgNoGrVFFV5r/+Fcx7/SsovexEvK4SmGQ8TpWoXGV0y3Z2//sDbP/OTwn7h7GdxUz8DabWke2eBW98l8d/uchy4qlCoShjw6POwdCA8sQmxx3/L+In348QEw+BplH8AFJIqQGAsXmAcHAYk/Mpnno83ctOIze/Nxb/UJmBdU8wsnkrwcAwXqmIeF5jJ9MyxjA2zvXVIaXYI5x6hmHxuUKpUxADu7Yrmx5yPP2EElaUYndsjjRfDimceH5qDVBDrEGd4spVXBCMz6KIIL7FFvJjr0ndVONRhkjcOY4iKI8CAePn3AgmB/kCY7tgp51psTViLc6YQg7bkSdeqJ6c9GTJcxZ5WoPq+EhQR6k2Ozw+RVxb7rC/3e/SSHruCT4U6tf3Z7Sd6VDDvxTpWAuUkdEm0jUPkJHRYjIDZMxosgiUMaPxUI1AbLsPJCOj9WhkVHkYMQDNHEdURBwi2VhlRhpwiEGVh714RWhteWgTEAGn4qqhiID4WWOTkQYUFGMQHo/nMZowhSqoRg6xpjJ75Tl3dZ276AGt3ZmVkdE2VBFAeNwTdB3Im5vxKTgwOX/41I+84+unfOAtmxQn695/w7YdP7zn9RIv9DlKN9vIOAiKiKLa5hFIQdB1xikPx/PXmH02LZpKQVSDSArHHrPt9A+8a8Pue+6fO7Dhya5FH3/3L0whV8Y5QdEU3BSUlZYUBVCcilZDM/b/jdTcoR6HYnAOpzzs+dY9ETkqQB5IXtUAVEU80fL2XSds/rtvLDnlA29NWoDrX+VGKwUxoqBZCzBTEFTDSGxHYTg3t2d7+dldp2rkjJi23K8tqKv41j0hnHeeX9gePoSxi3HO0cjJMRHVyInxbaVn+ZJ7w4GhrsF1T54nRrLwM5MQcRpEpmPRCRsX/83//E7HyxYOvfDje45/7JqbLwsHh+eIMa2sDB3GGFy0sXysd67hgQcCB/eCUFtq1rjWRgUruDDK7/mPB1858PDj52EFlRS0yFlpVVFVJ/gmOPkDb7y9dOYpgyOPPd15/Nv/6Km5r7nwTo0cKq28TV4dCA7u5YEHAg9ARdei+l6a4UIFBJV88iyOtnd+MlqOqkjOC4unnDAw+syOovGMlnfsKBRPXrA7zhutjMIqqMaaJ4k7gRf+VF00hBpLczqmglOD0/RsxJWVVhVBjHPD1eJz375j2Zwly/Z6x84tl+YfP7rrR/edTwSotGowRFFj1UVDgRf+FOIkboEof+zZP0K816Chy5ZGZDQYRRXxbGX2fz377lnnL3li549/sXxww5O/u88dNc09jAjxDBreXtn+2z8CrMBKD9aG+flL3yOef7O6MFsblNEcVHGhi+/1Vm3DqgCNxHhWw+Dyyo71X4OVXm0ySllw7tycROsFMzduL7JxmoyGE0+CoQItnwzTeKDH7aqqXcrzD+0ivnUZhZUezz+0S+BbYkyyK2RGRsMRVA2a/NlSNBJjROBbsfhXeoAmN8W/0sFaUfW+QhR9APCJp+qyViDjaEABo1FUUbyvAJJovjbptdrBKlN9/sFNqLs12Z88W7qccZSgLtk359bq8w9uglUm1vyEWd/FCohauR6Nao9D0PYccEZGw9D4oXFRqFauByTROrBPxFllYU2UW7Dk/4rxPkA2IpQx7dEI41l14d9Vn9/wJzWN1/51csaPR4VOWtaTr+pGkHlJI5DN3mZMR1wyyLmzkpPFbF3Xz/i0GLCvsBVWCVvX7RXcx0SMQdWlYDYxK1k5gqJOxBjBfYyt6/bCqn1i/YFGeSyguflL/k3EXhQ/pSKLQhnTCY0Qz6pGP63u2PBqYq3vM7x/oGijgPNVLoVoR7wdalNvms/IaCQu2cJ3R6xhHJNq/hoHMoCDVXZ45/odOLk02af8gG+SkZEiFIjXWzi5dHjn+h1xx3f/FfhLTHTF64T8+WddY4zfpy4MAP+QfjUjo6WM1c2BGM93Llgd7Nh0TU3DB/qtQ1BxMjQ696wvY70rcWEIMi22Vc+YaWiI8Tyi8Kbqrk3vmzzkuT8OYXhzjYM+U9216X3qwu9hfA+02qhDzshoDFrF+J668Hux+PtMrN2Dc6g5JjZKz7KeXD66A2OXxy1B7QEbWRzKaAdjsSeu+V3062rFXkz/uv7k5w0zAMQmcPQs683loy9izCW4MEjiUOaAjHagSezxce62asVeRf+6vdS0eggcrnDH3riuTxAl75PNFme0knhU0nh2PPMDhyF+OLKauyZ0l5u3uA+4BgB12WRZRovQCDE1rV1T3blxNXW6PJx3OtLoUruTzOXnnnGxw3xNxByLhmFigiwSZTQDTWZ4PVW33eDeU9n16B3E4q8tgDgspipUDwiLc844LrRys4i9OH4orIuSu80yI2Q0AgV1YCzGoBrd4UV6+ejuR58j0eCRvnEjBGpJ1lj4x5x1OcK1InJcfD+NZkbImAqJ8MXG+/nrcyh/Gbyw6ebk38e0d6Q0Spi199HS/FPnVaPc1SL6fsTm4tuLNYtGGYeDJpWnh1jQqKoqX8rZ6qeGdzy5kzq9TfWDGizI8Wlnv/fMpWL5IOg7MDZXF40gzmyZGTLqidfwoNSiDi6qgtyiEZ8L9j6yPn7ZwZc2HC7NEGFtSDSORb1nLsXybtBLRez8sVYtaRrqIlJmiJlF0mlVB0gt5iRPVdkB8k0ivjEufGoL2hq6ILOZoqsJOwIozTtlflVzr0X1jwV+H7Fd8cscY3vFjw9hSd17ZEx/ate1Jt5YG1I3faTRoMKdiPxzTqo/Ht751I7ktZaJ2mgorah1Daw09c1WcfaiE0JrXyXwClQvAE5HpLBPtGvCU5sy2oDUrmvd9VUtA5sR+ZXCPV4U/Wx0z+Pbxn9ppQdrHU2+D6WVsUNgpYW1yoSe+yrrz193lkQsVHUvF+QMhJNRZxE5h7gGyJi+RKg+jJgIZYuij4qY+9TydLBj2aZJqzUtrBRYm8Tj5vP/AQItCtIFG+5JAAAAAElFTkSuQmCC";
+    } catch (e) { /* original icon stands */ }
+  })();
+
+  if (reduced) return; /* garland + glow stay; motion stops here */
+
+  /* ---------- canvas celebration engine ---------- */
+  var canvas = document.createElement("canvas");
+  canvas.id = "festFx"; canvas.setAttribute("aria-hidden", "true");
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0;
+  function sizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2); /* retina-sharp, capped for speed */
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas, { passive: true });
+
+  var slow = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2)
+          || (navigator.connection && navigator.connection.saveData);
+  var Q = (W < 640 ? 0.72 : 1) * (slow ? 0.55 : 1) * (mega ? 1.35 : 1);
+  var sparks = [], rockets = [], pieces = [], fallers = [];
+  var running = false, lastT = 0, bannerVisible = true, lastAmbient = Date.now() + 4200;
+  var fallTarget = conf.fall === "snow" ? 46 : conf.fall === "petal" ? 24
+                 : conf.fall === "dust" ? 20 : conf.fall === "confetti" ? 15 : 0;
+  fallTarget = Math.round(fallTarget * Q);
+
+  function pick() { return conf.colors[(Math.random() * conf.colors.length) | 0]; }
+  function burst(x, y, power) {
+    var n = Math.round((power || 58) * Q), base = pick();
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2 + Math.random() * 0.35;
+      var sp = 1.6 + Math.random() * 4.6;
+      sparks.push({ x:x, y:y, px:x, py:y, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp - 0.6,
+        life:1, decay:0.008 + Math.random() * 0.014, size:1.4 + Math.random() * 1.7,
+        color: Math.random() < 0.62 ? base : pick(), tw: Math.random() * 6.28 });
+    }
+    if (sparks.length > 950) sparks.splice(0, sparks.length - 950);
+    start();
+  }
+  function rocket(x) {
+    rockets.push({ x:x, y:H + 12, vy:-(H * 0.0125 + Math.random() * 2.4),
+      targetY:H * (0.14 + Math.random() * 0.3), color:pick() });
+    start();
+  }
+  function cannon(side) {
+    var n = Math.round(72 * Q), x = side ? W - 8 : 8;
+    for (var i = 0; i < n; i++) {
+      var a = (side ? Math.PI : 0) + (side ? -1 : 1) * (0.55 + Math.random() * 0.75);
+      var sp = 8.5 + Math.random() * 6.5;
+      pieces.push({ x:x, y:H - 6, vx:Math.cos(a) * sp, vy:-Math.abs(Math.sin(a)) * sp - 3.5,
+        w:5 + Math.random() * 6, h:3 + Math.random() * 5, rot:Math.random() * 6.28,
+        vr:(Math.random() - 0.5) * 0.32, color:pick(), life:1, decay:0.0028 + Math.random() * 0.002 });
+    }
+    start();
+  }
+  function pop(x, y) { /* tap celebration */
+    burst(x, y, 42);
+    for (var i = 0; i < Math.round(26 * Q); i++) {
+      var a = Math.random() * Math.PI * 2, sp = 2.5 + Math.random() * 5;
+      pieces.push({ x:x, y:y, vx:Math.cos(a) * sp, vy:Math.sin(a) * sp - 2.4,
+        w:4 + Math.random() * 6, h:3 + Math.random() * 4, rot:Math.random() * 6.28,
+        vr:(Math.random() - 0.5) * 0.4, color:pick(), life:1, decay:0.006 + Math.random() * 0.005 });
+    }
+    start();
+  }
+  function spawnFaller(anywhere) {
+    fallers.push({ x:Math.random() * W, y:anywhere ? Math.random() * H * 0.85 : -14,
+      vy:conf.fall === "snow" ? 0.55 + Math.random() * 0.9 : 0.7 + Math.random() * 1.05,
+      size:conf.fall === "snow" ? 1.6 + Math.random() * 3.1 : 4.5 + Math.random() * 5,
+      rot:Math.random() * 6.28, vr:(Math.random() - 0.5) * 0.045,
+      phase:Math.random() * 6.28, color:pick() });
+  }
+
+  function frame(t) {
+    if (!running) return;
+    var step = Math.min(2.2, Math.max(0.4, (t - lastT) / 16.7 || 1));
+    lastT = t;
+    ctx.clearRect(0, 0, W, H);
+    var i, p;
+
+    /* gentle falling petals / snow / confetti / gold dust */
+    if (bannerVisible && !document.hidden) {
+      while (fallers.length < fallTarget) spawnFaller(fallers.length < fallTarget * 0.7);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    for (i = fallers.length - 1; i >= 0; i--) {
+      p = fallers[i];
+      p.y += p.vy * step;
+      p.x += Math.sin(t / 640 + p.phase) * 0.65 * step;
+      p.rot += p.vr * step;
+      if (p.y > H + 18) { fallers.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      if (conf.fall === "snow") {
+        ctx.globalAlpha = 0.88; ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(0, 0, p.size, 0, 6.29); ctx.fill();
+      } else if (conf.fall === "dust") {
+        ctx.globalAlpha = 0.55 + 0.4 * Math.sin(t / 300 + p.phase);
+        ctx.fillStyle = "#ffd76a";
+        ctx.beginPath(); ctx.arc(0, 0, p.size * 0.34, 0, 6.29); ctx.fill();
+      } else if (conf.fall === "petal") {
+        ctx.globalAlpha = 0.92; ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, 6.29); ctx.fill();
+      } else {
+        ctx.globalAlpha = 0.92; ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      }
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+
+    /* confetti pieces */
+    for (i = pieces.length - 1; i >= 0; i--) {
+      p = pieces[i];
+      p.vy += 0.16 * step; p.vx *= Math.pow(0.99, step); p.vy *= Math.pow(0.995, step);
+      p.x += p.vx * step; p.y += p.vy * step; p.rot += p.vr * step; p.life -= p.decay * step;
+      if (p.life <= 0 || p.y > H + 24) { pieces.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.min(1, p.life * 1.6); ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2 * Math.abs(Math.cos(t / 190 + p.rot)), p.w, p.h);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+
+    /* rockets + firework sparks (additive glow) */
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineCap = "round";
+    for (i = rockets.length - 1; i >= 0; i--) {
+      p = rockets[i];
+      p.y += p.vy * step; p.vy += 0.055 * step;
+      sparks.push({ x:p.x + (Math.random() - 0.5) * 3, y:p.y + 7, px:p.x, py:p.y + 13,
+        vx:(Math.random() - 0.5) * 0.5, vy:1.1, life:0.75, decay:0.045,
+        size:1.3, color:"#ffd76a", tw:0 });
+      ctx.strokeStyle = p.color; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y + 13); ctx.lineTo(p.x, p.y); ctx.stroke();
+      if (p.y <= p.targetY || p.vy > -2.2) { rockets.splice(i, 1); burst(p.x, p.y, 64); }
+    }
+    for (i = sparks.length - 1; i >= 0; i--) {
+      p = sparks[i];
+      p.px = p.x; p.py = p.y;
+      p.vy += 0.045 * step;
+      p.vx *= Math.pow(0.986, step); p.vy *= Math.pow(0.99, step);
+      p.x += p.vx * step; p.y += p.vy * step; p.life -= p.decay * step;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      var a = p.life * (0.72 + 0.28 * Math.sin(t / 55 + p.tw));
+      ctx.globalAlpha = Math.max(0, Math.min(1, a));
+      ctx.strokeStyle = p.color; ctx.lineWidth = p.size;
+      ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+
+    if (sparks.length || rockets.length || pieces.length || fallers.length) {
+      requestAnimationFrame(frame);
+    } else {
+      running = false;
+      ctx.clearRect(0, 0, W, H);
+    }
+  }
+  function start() {
+    if (running || document.hidden) return;
+    running = true; lastT = performance.now();
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden && (sparks.length || rockets.length || pieces.length || fallTarget)) start();
+  });
+
+  /* celebrate only while the festival banner / card is on screen */
+  if ("IntersectionObserver" in window) {
+    var seen = { banner:true, card:false };
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (en.target.id === "festBannerWrap") seen.banner = en.isIntersecting;
+        if (en.target.id === "festCard") seen.card = en.isIntersecting;
+      });
+      bannerVisible = seen.banner || seen.card;
+      if (bannerVisible) start();
+    }, { rootMargin: "60px 0px" });
+    ["festBannerWrap", "festCard"].forEach(function(id) {
+      var el = document.getElementById(id); if (el) io.observe(el);
+    });
+  }
+
+  /* opening celebration — timed to land just after the splash */
+  function after(ms, fn) { setTimeout(function() { if (!document.hidden) fn(); }, ms); }
+  if (conf.fx === "fireworks") {
+    after(520, function() { rocket(W * 0.24); });
+    after(760, function() { cannon(0); cannon(1); });
+    after(980, function() { rocket(W * 0.76); });
+    after(1420, function() { rocket(W * 0.5); });
+    after(1900, function() { rocket(W * 0.14); rocket(W * 0.88); });
+    if (mega) after(2450, function() { rocket(W * 0.36); rocket(W * 0.64); cannon(0); cannon(1); });
+  } else if (conf.fx === "confetti") {
+    after(560, function() { cannon(0); cannon(1); });
+    after(1050, function() { burst(W * 0.3, H * 0.24, 46); });
+    after(1500, function() { burst(W * 0.72, H * 0.2, 46); });
+    if (mega) after(2050, function() { cannon(0); cannon(1); burst(W * 0.5, H * 0.18, 58); });
+  } else { /* sparkle — petals / snow with golden bursts */
+    after(620, function() { burst(W * 0.26, H * 0.22, 44); });
+    after(1180, function() { burst(W * 0.74, H * 0.18, 44); });
+    after(1760, function() { burst(W * 0.5, H * 0.28, 38); });
+    if (mega) after(2300, function() { burst(W * 0.18, H * 0.3, 48); burst(W * 0.84, H * 0.3, 48); });
+  }
+  start(); /* falling layer begins at once */
+
+  /* gentle ambient celebration while the banner is in view */
+  var ambientEvery = mega ? 5400 : (info.days > 45 ? 13000 : 8800);
+  setInterval(function() {
+    if (document.hidden || !bannerVisible) return;
+    var now = Date.now();
+    if (now - lastAmbient < ambientEvery) return;
+    lastAmbient = now;
+    if (conf.fx === "fireworks") rocket(W * (0.16 + Math.random() * 0.68));
+    else if (conf.fx === "confetti") burst(W * (0.2 + Math.random() * 0.6), H * (0.16 + Math.random() * 0.18), 40);
+    else burst(W * (0.18 + Math.random() * 0.64), H * (0.15 + Math.random() * 0.2), 36);
+  }, 1000);
+
+  /* tap the banner / offer card / logo — celebrate right there */
+  ["festBannerWrap", "festCard"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("pointerdown", function(e) { pop(e.clientX, e.clientY); }, { passive: true });
+  });
+  var brand = document.querySelector(".brand");
+  if (brand) brand.addEventListener("pointerdown", function(e) { pop(e.clientX, e.clientY); }, { passive: true });
 })();
 </script>
 </body>
