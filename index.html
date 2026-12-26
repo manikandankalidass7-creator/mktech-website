@@ -1691,9 +1691,175 @@
   .fest-price .fp-note{display:block;margin-top:5px;color:#5a6b7d;font-size:.86rem;font-weight:650}
   .fest-card .btn-wa{width:100%;margin-top:18px}
   .fest-footnote{margin-top:20px;color:var(--ink2);font-size:.95rem;max-width:54rem}
+
+  /* ============================================================
+     MODERN SUPER UPGRADE — floating glass header, inset hero,
+     bento cards, spotlight hover, festival countdown.
+     Same content, same Logo 3, same prices. Fast by design:
+     transform/opacity only, no new images or libraries.
+     ============================================================ */
+  html{scroll-padding-top:168px}
+  .wrap{max-width:1220px}
+  #scrollProgress{
+    position:fixed;top:0;left:0;right:0;height:5px;z-index:210;pointer-events:none;
+    background:linear-gradient(90deg,#f97316,#ec4899,#8b5cf6,#2563eb,#06b6d4,#22c55e);
+    transform:scaleX(0);transform-origin:0 50%;
+  }
+
+  /* floating glass header */
+  .topbar{
+    top:10px;margin:10px 12px 0;border-radius:26px;
+    background:linear-gradient(92deg,rgba(109,40,217,.96),rgba(192,38,211,.94) 34%,rgba(219,39,119,.94) 62%,rgba(249,115,22,.96));
+    backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+    box-shadow:0 22px 48px rgba(190,24,93,.38),inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .topbar.scrolled{box-shadow:0 26px 56px rgba(124,58,237,.48),inset 0 1px 0 rgba(255,255,255,.4)}
+  .brand{border-radius:20px;transition:transform .2s var(--ease)}
+  .brand:hover{transform:translateY(-2px) rotate(-.5deg)}
+  .searchbar{box-shadow:0 14px 30px rgba(76,29,149,.35),inset 0 2px 6px rgba(43,20,84,.08)}
+  .nav-strip a{border-radius:999px;transition:background .15s,color .15s,transform .15s var(--ease)}
+  .nav-strip a:hover{transform:translateY(-2px)}
+  .header-actions a{transition:transform .18s var(--ease),background .15s,box-shadow .18s}
+  .header-actions a:hover{transform:translateY(-2px)}
+
+  /* festival banner — bigger, rounder, countdown chip */
+  .fest-top{padding-top:16px}
+  .fest-carousel{border-radius:36px;border:4px solid #fff;box-shadow:0 36px 80px rgba(124,58,237,.34)}
+  .fest-slide{min-height:392px}
+  .fest-slide h2{font-size:clamp(2.6rem,5.6vw,4.1rem);letter-spacing:-.03em}
+  .fest-countdown{
+    display:inline-flex;align-items:center;gap:8px;margin:12px 0 0;vertical-align:middle;
+    background:rgba(255,255,255,.18);border:1.5px solid rgba(255,224,138,.85);color:#ffe08a;
+    font-weight:800;font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:8px 15px;border-radius:999px;backdrop-filter:blur(6px);
+  }
+  .fest-countdown i{width:8px;height:8px;border-radius:50%;background:#ffd76a;flex:none;animation:pulse 1.8s infinite}
+  .fest-offer{border-radius:20px;box-shadow:0 16px 32px rgba(0,0,0,.22)}
+  .fest-chips span{transition:transform .18s var(--ease)}
+  .fest-chips span:hover{transform:translateY(-3px) rotate(-1deg)}
+  .fest-card{border-radius:36px;border:4px solid #fff}
+  .fest-price{border-radius:22px}
+
+  /* inset hero panel */
+  .hero{margin:16px 12px 0;border-radius:40px;box-shadow:0 40px 90px rgba(99,102,241,.38)}
+  .hero .wrap{padding:76px 34px 84px;gap:54px}
+  .hero h1{font-size:clamp(2.9rem,6.2vw,4.7rem);letter-spacing:-.04em}
+  .hero .sub{font-size:clamp(1.06rem,2vw,1.24rem)}
+  .place{backdrop-filter:blur(8px)}
+  .hero-price{border-radius:24px;transform:rotate(-1deg);transition:transform .25s var(--ease)}
+  .hero-price:hover{transform:rotate(0) scale(1.02)}
+  .hero-price strong{font-size:2.35rem}
+  .monitor{
+    border-radius:34px;background:rgba(255,255,255,.16);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 40px 84px rgba(43,20,84,.45),inset 0 1px 0 rgba(255,255,255,.5);
+    will-change:transform;
+  }
+  .feed{border-radius:18px}
+  .hero-badge{border-radius:24px}
+  .hero-points span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+
+  /* buttons — shine sweep */
+  .btn{position:relative;overflow:hidden;isolation:isolate}
+  .btn::after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+    transform:translateX(-130%);transition:transform .55s var(--ease);
+  }
+  .btn:hover::after{transform:translateX(130%)}
+  .btn:hover{transform:translateY(-3px)}
+  .btn:active{transform:scale(.97)}
+
+  /* rainbow pill marquee */
+  .marquee{margin:16px 12px 0;border-radius:999px;box-shadow:0 20px 42px rgba(190,24,93,.3)}
+
+  /* bento cards + spotlight hover (vars set by JS, desktop only) */
+  section{padding:84px 0}
+  .sec-head h2{font-size:clamp(2.2rem,4.4vw,3.2rem);letter-spacing:-.03em}
+  .trust,.family-banner{border-radius:34px;border:4px solid #fff}
+  .trust{margin-top:30px;box-shadow:0 30px 64px rgba(190,24,93,.2)}
+  .service-strip{border-radius:34px;border:4px solid #fff;margin-top:30px}
+  .tile,.svc,.mini-svc,.equip-card,.compare-card,.why-item,.step,.faq{
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 20px 44px rgba(124,58,237,.13),0 4px 12px rgba(43,20,84,.06);
+    will-change:transform;
+  }
+  .tile{border-radius:28px;min-height:172px;padding:26px 22px}
+  .tile-icon{width:62px;height:62px;border-radius:19px}
+  .tile strong{font-size:1.12rem}
+  .svc,.mini-svc{border-radius:32px}
+  .equip-card,.compare-card{border-radius:30px}
+  .amc-banner,.enquiry{border-radius:38px;border:4px solid rgba(255,255,255,.65)}
+  .rating-card{border-radius:34px}
+  .svc::after,.equip-card::after,.compare-card::after,.tile::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,210,63,.28),transparent 65%);
+    transition:opacity .3s ease;z-index:1;
+  }
+  .tile{position:relative;overflow:hidden}
+  .svc:hover::after,.equip-card:hover::after,.compare-card:hover::after,.tile:hover::after{opacity:1}
+  .svc-visual,.mini-visual{border-radius:22px}
+  .price-badge{border-radius:20px;transform:rotate(2deg)}
+  .equip-visual{height:212px}
+  .compare-card:hover{border-color:#f9a8d4}
+  .phone{border-radius:44px;border:3px solid rgba(255,255,255,.7)}
+  .phone-screen{border-radius:34px}
+  .app-section,.equipment,.why{margin:0 12px;border-radius:40px}
+  .faq summary{font-size:1.08rem}
+  .seg button{border-radius:16px}
+  select,input[type="text"],textarea{border-radius:16px}
+  .preview{border-radius:20px}
+
+  /* footer panel + floating actions */
+  footer{margin:0 12px 14px;border-radius:36px;border:1px solid #f6d7e8;box-shadow:0 26px 56px rgba(190,24,93,.14)}
+  .float-wa{animation:waPulse 2.6s ease-in-out infinite}
+  @keyframes waPulse{
+    0%,100%{box-shadow:0 18px 38px rgba(0,0,0,.38),0 0 0 0 rgba(34,197,94,.5)}
+    55%{box-shadow:0 18px 38px rgba(0,0,0,.38),0 0 0 14px rgba(34,197,94,0)}
+  }
+  .bottom-nav{border-radius:30px}
+
+  /* faster splash */
+  .splash{animation:splashOut .35s ease .5s forwards}
+
+  @media (max-width:920px){
+    .hero .wrap{padding:48px 24px 62px}
+    .app-section,.equipment,.why{margin:0 8px;border-radius:32px}
+  }
+  @media (max-width:760px){
+    html{scroll-padding-top:150px}
+    .topbar{top:8px;margin:8px 8px 0;border-radius:22px}
+    .hero{margin:12px 8px 0;border-radius:30px}
+    .marquee{margin:12px 8px 0}
+    .fest-carousel{border-radius:28px;border-width:3px}
+    .fest-top{padding-top:12px}
+    .fest-slide{min-height:0;padding:20px 20px 22px}
+    .fest-slide h2{font-size:1.95rem;margin:10px 0 7px}
+    .fest-slide .fest-sub{font-size:.93rem;line-height:1.45}
+    .fest-date{margin-top:10px;font-size:.78rem}
+    .fest-countdown{margin:9px 0 0;padding:6px 12px;font-size:.76rem}
+    .fest-offer{margin-top:12px;padding:9px 13px}
+    .fest-chips{margin-top:10px}
+    .fest-chips span{padding:6px 10px;font-size:.82rem}
+    .fest-cta{margin-top:13px}
+    .fest-cta .btn{min-height:48px;padding:10px 12px}
+    .tile{min-height:0;padding:16px 10px;border-radius:22px}
+    .tile-icon{width:48px;height:48px;border-radius:15px}
+    .equip-visual{height:138px}
+    section{padding:60px 0}
+    footer{margin:0 8px 10px;border-radius:28px}
+    .float-wa{animation:none}
+  }
+  @media (max-width:1500px){ .nav-strip-note{display:none} }
+  @media (max-width:760px){ .fest-art{opacity:.2} }
+  @media (prefers-reduced-motion: reduce){
+    .float-wa{animation:none}
+    .btn::after{display:none}
+  }
 </style>
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <div class="splash" id="splash" aria-hidden="true"><div>
   <div class="splash-logo"><svg class="mk-mono" width="118" viewBox="0 0 104 80" aria-hidden="true" focusable="false"><defs><linearGradient id="logoGradSplash" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="104" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset=".38" stop-color="#7c3aed"/><stop offset=".68" stop-color="#ec4899"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><g fill="none" stroke="url(#logoGradSplash)" stroke-linecap="round" stroke-linejoin="round"><path d="M10 70V37l18 17 18-17v33" stroke-width="10.5"/><path d="M62 37v33" stroke-width="10.5"/><path d="M88 37 65 52" stroke-width="10.5"/><path d="M70 56l19 14" stroke-width="10.5"/><path d="M67 17q15-12 30 0" stroke-width="5.5"/><path d="M72.5 22.5q9.5-7.5 19 0" stroke-width="5.5"/></g><circle cx="82" cy="27.5" r="3.4" fill="url(#logoGradSplash)"/></svg><span class="splash-word"><span class="word-mk">MK</span><span class="word-tech">TECH</span></span></div><p>West Street · Nachiyarkoil</p>
 </div></div>
@@ -1740,7 +1906,7 @@
           <span class="fest-badge" id="festBadge">★ New Year Festival Sale</span>
           <h2 id="festTitle">Happy New Year <span class="gold">2027</span></h2>
           <p class="fest-sub" id="festSub">Start the new year with a safer home, shop and office. New cameras, biometric attendance and AMC — one call to MK Tech, Nachiyarkoil.</p>
-          <span class="fest-date" id="festDate">Coming up · 1 January 2027</span>
+          <span class="fest-date" id="festDate">Coming up · 1 January 2027</span><span class="fest-countdown" id="festCountdown" hidden><i aria-hidden="true"></i><span id="festCountdownText"></span></span>
           <div class="fest-offer"><span class="fo-label">Festival Offer</span><span>Service starts from</span><strong>₹500</strong></div>
           <div class="fest-chips" id="festChips">
             <span>4-Camera DVR Kit <b>₹8,681</b></span>
@@ -3079,7 +3245,7 @@
     var confetti = document.getElementById("confettiLayer");
     if (confetti && !reduced) {
       var colors = ["#ffd76a", "#ffffff", "#f472b6", "#4ade80", "#67e8f9", "#fb923c"];
-      for (var ci = 0; ci < 30; ci++) {
+      for (var ci = 0; ci < 18; ci++) {
         var piece = document.createElement("i");
         var size = 6 + Math.random() * 7;
         piece.style.left = (Math.random() * 100) + "%";
@@ -3096,7 +3262,7 @@
 
   /* splash: remove after intro */
   var splash = document.getElementById("splash");
-  if (splash) setTimeout(function(){ splash.remove(); }, reduced ? 60 : 1550);
+  if (splash) setTimeout(function(){ splash.remove(); }, reduced ? 60 : 920);
 
   /* install app: native prompt when available, else instructions */
   var deferredInstall = null;
@@ -3140,6 +3306,76 @@
 
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* festival countdown — reads the single upcoming festival date
+     already chosen by the festival calendar above */
+  (function(){
+    var dateEl = document.getElementById("festDate");
+    var chip = document.getElementById("festCountdown");
+    var text = document.getElementById("festCountdownText");
+    if (!dateEl || !chip || !text) return;
+    var m = dateEl.textContent.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (!m) return;
+    var months = {January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+    if (!(m[2] in months)) return;
+    var target = new Date(parseInt(m[3],10), months[m[2]], parseInt(m[1],10));
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((target - today) / 86400000);
+    text.textContent = days <= 0 ? "Festival day is here" : days === 1 ? "Tomorrow" : days + " days to go";
+    chip.hidden = false;
+  })();
+
+  /* rainbow scroll progress */
+  var bar = document.getElementById("scrollProgress");
+  var ticking = false;
+  function progress(){
+    ticking = false;
+    if (!bar) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    bar.style.transform = "scaleX(" + p + ")";
+  }
+  window.addEventListener("scroll", function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(progress); }
+  }, {passive:true});
+  progress();
+
+  /* spotlight + gentle 3D tilt on cards (mouse / pen only) */
+  if (reduced || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var selector = ".tile,.svc,.mini-svc,.equip-card,.compare-card,.monitor,.family-banner";
+  var current = null, raf = 0, lastEvent = null;
+  function apply(){
+    raf = 0;
+    if (!current || !lastEvent) return;
+    var r = current.getBoundingClientRect();
+    var x = (lastEvent.clientX - r.left) / r.width;
+    var y = (lastEvent.clientY - r.top) / r.height;
+    current.style.setProperty("--mx", (x * 100) + "%");
+    current.style.setProperty("--my", (y * 100) + "%");
+    var lift = current.classList.contains("monitor") || current.classList.contains("family-banner") ? 0 : -6;
+    current.style.transform = "perspective(900px) translateY(" + lift + "px) rotateX(" + ((0.5 - y) * 5).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 5).toFixed(2) + "deg)";
+  }
+  document.addEventListener("pointermove", function(e){
+    var card = e.target.closest ? e.target.closest(selector) : null;
+    if (card !== current) {
+      if (current) current.style.transform = "";
+      current = card;
+    }
+    if (!current) return;
+    lastEvent = e;
+    if (!raf) raf = requestAnimationFrame(apply);
+  }, {passive:true});
+  document.addEventListener("pointerleave", function(){
+    if (current) current.style.transform = "";
+    current = null;
+  });
 })();
 </script>
 </body>
