@@ -2110,6 +2110,51 @@
     .ripple{display:none}
     .hero-media,.fest-art,.family-media img,.phone{translate:none}
   }
+
+  /* ---------- kutty CCTV camera (corner mascot, tap = WhatsApp) ---------- */
+  .kutty-cam{
+    position:fixed;left:18px;z-index:56;width:96px;display:block;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    text-decoration:none;-webkit-tap-highlight-color:transparent;
+    filter:drop-shadow(0 14px 22px rgba(76,29,149,.35));
+    animation:kuttyIn .7s var(--spring) .9s backwards;
+    transition:transform .2s var(--spring);
+  }
+  .kutty-cam:hover{transform:translateY(-3px) scale(1.05)}
+  .kutty-cam:active{transform:scale(.96)}
+  @keyframes kuttyIn{from{opacity:0;transform:translateY(26px) scale(.7) rotate(-8deg)}to{opacity:1;transform:none}}
+  .kutty-cam-inner{display:block;transform-origin:12% 42%;animation:kuttySway 4.6s ease-in-out 1.7s infinite}
+  @keyframes kuttySway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(3.2deg) translateY(-2px)}}
+  .kutty-cam svg{display:block;width:100%;height:auto;overflow:visible}
+  .kutty-cam .rec-dot{animation:recBlink 1.25s ease-in-out infinite}
+  @keyframes recBlink{0%,58%{opacity:1}74%,90%{opacity:.12}100%{opacity:1}}
+  .kutty-cam .rec-halo{transform-box:fill-box;transform-origin:center;animation:recHalo 1.25s ease-out infinite}
+  @keyframes recHalo{0%{transform:scale(.45);opacity:.75}70%,100%{transform:scale(2.1);opacity:0}}
+  .kutty-cam .kutty-wave{animation:kuttyWave 2.2s ease-in-out infinite}
+  .kutty-cam .kutty-wave.w2{animation-delay:.3s}
+  @keyframes kuttyWave{0%,100%{opacity:.2}50%{opacity:1}}
+  .kutty-cam .kutty-lens{animation:kuttyLook 5.2s ease-in-out infinite}
+  @keyframes kuttyLook{0%,100%{transform:translate(0,0)}28%{transform:translate(1.6px,.8px)}58%{transform:translate(-1.2px,1.2px)}82%{transform:translate(.6px,-.8px)}}
+  .kutty-cam-label{
+    position:relative;display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:-9px auto 0;padding:5px 13px;border-radius:999px;
+    background:linear-gradient(160deg,#25c05e,#16a34a 55%,#15803d);color:#fff;
+    font-size:.78rem;font-weight:800;letter-spacing:.02em;line-height:1.2;
+    border:2px solid #fff;box-shadow:0 10px 20px rgba(22,163,74,.45);
+  }
+  .kutty-cam-label svg{width:13px;height:13px;flex:none}
+  @media (max-width:760px){
+    .kutty-cam{
+      left:12px;width:82px;
+      bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .kutty-cam-label{font-size:.72rem;padding:4px 11px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .kutty-cam,.kutty-cam-inner,.kutty-cam .rec-dot,.kutty-cam .kutty-wave,.kutty-cam .kutty-lens{animation:none!important}
+    .kutty-cam .rec-halo{display:none}
+  }
+  @media print{ .kutty-cam{display:none!important} }
 </style>
 </head>
 <body>
@@ -3135,6 +3180,51 @@
 <a class="float-wa" href="https://wa.me/917845919400?text=Hello%20MK%20Tech%2C%20I%20would%20like%20details%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat with MK Tech on WhatsApp">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
   WhatsApp
+</a>
+
+<a class="kutty-cam" href="https://wa.me/917845919400?text=Hello%20MK%20Tech%2C%20I%20would%20like%20details%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat with MK Tech on WhatsApp" title="Chat with MK Tech on WhatsApp">
+  <span class="kutty-cam-inner">
+    <svg viewBox="0 0 100 76" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="kuttyMount" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#f97316"/>
+        </linearGradient>
+        <linearGradient id="kuttyBody" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe4f1"/>
+        </linearGradient>
+      </defs>
+      <path d="M32 50q-5 13 5 17" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
+      <rect x="3" y="12" width="11" height="36" rx="5.5" fill="url(#kuttyMount)"/>
+      <circle cx="8.5" cy="20" r="1.8" fill="#fff" opacity=".9"/>
+      <circle cx="8.5" cy="40" r="1.8" fill="#fff" opacity=".9"/>
+      <path d="M12 30h17" stroke="#4c1d95" stroke-width="7" stroke-linecap="round"/>
+      <g fill="none" stroke="#06b6d4" stroke-width="3" stroke-linecap="round">
+        <path class="kutty-wave" d="M44 11a13 13 0 0 1 20 0"/>
+        <path class="kutty-wave w2" d="M48.5 15.5a7.5 7.5 0 0 1 11 0"/>
+      </g>
+      <circle cx="54" cy="20" r="2" fill="#06b6d4"/>
+      <g transform="rotate(10 58 36)">
+        <rect x="29" y="21" width="56" height="31" rx="15.5" fill="url(#kuttyBody)" stroke="#f0abcf" stroke-width="1.5"/>
+        <rect x="40" y="21" width="27" height="8" rx="4" fill="url(#kuttyMount)"/>
+        <circle class="rec-halo" cx="40" cy="33" r="5" fill="#ff2d2d"/>
+        <circle class="rec-dot" cx="40" cy="33" r="3.6" fill="#ff2d2d" stroke="#fff" stroke-width="1.2"/>
+        <ellipse cx="41" cy="44" rx="4" ry="2.4" fill="#fda4af" opacity=".8"/>
+        <ellipse cx="61" cy="44" rx="4" ry="2.4" fill="#fda4af" opacity=".8"/>
+        <path d="M46 44q5 4.5 10 0" fill="none" stroke="#c2185b" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="74" cy="36.5" r="13.5" fill="#2b1454"/>
+        <circle cx="74" cy="36.5" r="13.5" fill="none" stroke="#ec4899" stroke-width="3"/>
+        <g class="kutty-lens">
+          <circle cx="74" cy="36.5" r="7.6" fill="#0b2748"/>
+          <circle cx="74" cy="36.5" r="3.8" fill="#06b6d4"/>
+          <circle cx="71.4" cy="33.4" r="2.1" fill="#fff"/>
+          <circle cx="77" cy="39.6" r="1.1" fill="#fff" opacity=".85"/>
+        </g>
+      </g>
+      <circle cx="29" cy="30" r="6" fill="#4c1d95"/>
+      <circle cx="29" cy="30" r="2.4" fill="#ffd23f"/>
+    </svg>
+    <span class="kutty-cam-label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Chat</span>
+  </span>
 </a>
 
 <div class="sticky-bar" role="navigation" aria-label="Quick contact">
