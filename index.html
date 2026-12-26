@@ -2732,6 +2732,56 @@
     #faq{contain-intrinsic-size:auto 1500px}
     footer{contain-intrinsic-size:auto 900px}
   }
+
+  /* ============================================================
+     WISHES POPUP — glitch-free open / close.
+     The overlay lays out and paints invisibly for one frame
+     before appearing, so nothing reflows on screen; one fade +
+     gentle scale drives the whole card (no staged pops inside);
+     the page scrollbar space is always reserved, so locking
+     scroll never shifts the page behind; fireworks keep
+     running through the fade-out instead of freezing.
+     ============================================================ */
+  html{scrollbar-gutter:stable}
+  html.ny-lock,body.ny-lock{overflow:hidden}
+  .ny-boom[hidden]{display:none}
+  .ny-boom{
+    display:grid;opacity:0;visibility:hidden;pointer-events:none;
+    isolation:isolate;overscroll-behavior:contain;
+    background:radial-gradient(900px 600px at 50% -10%,rgba(124,58,237,.5) 0%,transparent 60%),rgba(16,6,38,.93);
+    transition:opacity .38s ease,visibility 0s linear .38s;
+  }
+  /* one invisible painted frame before the fade, so the first
+     visible frame is already rasterised — no flash, no flicker */
+  .ny-boom.is-preparing{visibility:visible;transition:none}
+  .ny-boom.is-open{
+    opacity:1;visibility:visible;pointer-events:auto;
+    transition:opacity .42s ease,visibility 0s;
+  }
+  .ny-boom.is-live{will-change:opacity}
+  .ny-boom.is-live .ny-card{will-change:opacity,transform}
+  .ny-card{
+    animation:none;opacity:0;transform:translateY(10px) scale(.965);
+    transform-origin:center;scrollbar-gutter:stable;
+    max-height:calc(100dvh - 36px);max-height:calc(100svh - 36px);
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+    transition:opacity .42s ease,transform .45s cubic-bezier(.22,.8,.28,1);
+  }
+  .ny-boom.is-open .ny-card{opacity:1;transform:none}
+  /* no separate year / wish pops inside the card */
+  .ny-year{animation:none}
+  .ny-wish{transition:none}
+  .ny-rays{width:120vmax;height:120vmax;opacity:.22}
+  /* progress bar moves on the compositor (scaleX, set from JS),
+     never by width — no stepped layout repaint */
+  .ny-progress i{transform:scaleX(1);transform-origin:left center}
+  .ny-count{min-height:1.4em}
+  /* page behind stays still while the wishes are up */
+  body.ny-lock .marquee-track{animation-play-state:paused}
+  @media (prefers-reduced-motion: reduce){
+    .ny-boom,.ny-boom[hidden],.ny-boom.is-open,.ny-card{transition:none}
+    .ny-card{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -4938,8 +4988,12 @@
   var DURATION = 2000;
   var shownKey = "";
   var open = false;
+  var closing = false;
   var timers = [];
   var rafId = 0;
+  var barAnim = null;
+  var lastFocus = null;
+  var lastCanvasW = 0;
 
   function istParts(){
     try {
@@ -5008,6 +5062,7 @@
     if (!canvas) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     W = window.innerWidth; H = window.innerHeight;
+    lastCanvasW = W;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -5028,7 +5083,8 @@
     }
   }
   function frame(t){
-    if (!open || !ctx) return;
+    /* keep drawing through the fade-out so sparks never freeze */
+    if ((!open && !closing) || !ctx) return;
     ctx.clearRect(0, 0, W, H);
     if (t - lastBurst > 2800) {
       lastBurst = t;
@@ -5053,66 +5109,109 @@
     ctx.globalCompositeOperation = "source-over";
     rafId = requestAnimationFrame(frame);
   }
-  window.addEventListener("resize", function(){ if (open) sizeCanvas(); });
+  /* width changes only: a phone URL bar showing/hiding changes
+     height alone and must not clear the canvas mid-wishes */
+  window.addEventListener("resize", function(){
+    if ((open || closing) && window.innerWidth !== lastCanvasW) sizeCanvas();
+  });
 
   function stopTimers(){
     timers.forEach(function(id){ clearInterval(id); clearTimeout(id); });
     timers = [];
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = 0;
   }
   function closeBoom(){
-    if (!open) return;
+    if (!open || closing) return;
     open = false;
+    closing = true;
     stopTimers();
-    boom.classList.add("closing");
-    document.body.classList.remove("ny-lock");
+    /* fade + scale out; scroll stays locked and fireworks keep
+       running until the fade has fully finished, so nothing
+       shifts or freezes underneath */
+    boom.classList.remove("is-open");
     setTimeout(function(){
       boom.hidden = true;
-      boom.classList.remove("closing");
+      boom.classList.remove("is-preparing", "is-live");
+      document.body.classList.remove("ny-lock");
+      document.documentElement.classList.remove("ny-lock");
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
       sparks = [];
       if (ctx) ctx.clearRect(0, 0, W, H);
-    }, reduced ? 30 : 460);
+      if (barAnim) { barAnim.cancel(); barAnim = null; }
+      if (barEl) barEl.style.transform = "";
+      /* hand focus back without scrolling the page */
+      if (boom.contains(document.activeElement)) {
+        if (lastFocus && lastFocus !== document.body && document.contains(lastFocus)) {
+          lastFocus.focus({ preventScroll:true });
+        } else if (document.activeElement.blur) {
+          document.activeElement.blur();
+        }
+      }
+      closing = false;
+    }, reduced ? 30 : 400);
   }
   function showBoom(year, advance){
-    if (open) return;
+    if (open || closing) return;
     open = true;
+    lastFocus = document.activeElement;
+    /* every text change happens while still invisible */
     if (yearEl) yearEl.textContent = String(year);
     if (kickerEl) kickerEl.textContent = advance ? "★ Advance Wishes ★" : "★ New Year Wishes ★";
     if (waEl) waEl.href = "https://wa.me/917845919400?text=" + encodeURIComponent(
       "Hello MK Tech, Happy New Year " + year + "!");
     var wishes = wishesFor(year);
     if (wishEl) { wishEl.textContent = wishes[0]; wishEl.classList.remove("fading"); }
-    boom.hidden = false;
-    document.body.classList.add("ny-lock");
-    /* smooth: no DOM confetti layer */
-    var closeBtn = document.getElementById("nyClose");
-    if (closeBtn) closeBtn.focus({ preventScroll:true });
-
+    if (countEl) countEl.textContent = "Wishes close in 2 seconds";
+    if (barAnim) { barAnim.cancel(); barAnim = null; }
+    if (barEl) barEl.style.transform = "";
     if (ctx && !reduced) {
       sizeCanvas();
       sparks = [];
-      lastBurst = 0;
-      burst(W * 0.5, H * 0.3);
-      timers.push(setTimeout(function(){ burst(W * 0.25, H * 0.22); }, 900));
-      rafId = requestAnimationFrame(frame);
+      ctx.clearRect(0, 0, W, H);
     }
+    /* smooth: no DOM confetti layer */
+    boom.hidden = false;
+    document.body.classList.add("ny-lock");
+    document.documentElement.classList.add("ny-lock");
+    /* paint one invisible frame first (is-preparing), then fade +
+       scale in — the first visible frame is already rasterised */
+    boom.classList.add("is-live", "is-preparing");
+    void boom.offsetWidth;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        if (!open) return;
+        boom.classList.remove("is-preparing");
+        boom.classList.add("is-open");
 
-    /* one wish stays readable for the whole 2 seconds */
+        if (ctx && !reduced) {
+          lastBurst = performance.now();
+          rafId = requestAnimationFrame(frame);
+          timers.push(setTimeout(function(){ burst(W * 0.5, H * 0.28); }, 160));
+          timers.push(setTimeout(function(){ burst(W * 0.24, H * 0.2); }, 1050));
+        }
 
-    /* 2-second countdown, then the wishes close by themselves */
-    var endsAt = Date.now() + DURATION;
-    function countdown(){
-      var left = Math.max(endsAt - Date.now(), 0);
-      if (barEl) barEl.style.width = (left / DURATION * 100) + "%";
-      if (countEl) {
-        var secs = Math.ceil(left / 1000);
-        countEl.textContent = "Wishes close in " + secs + (secs === 1 ? " second" : " seconds");
-      }
-      if (left <= 0) closeBoom();
-    }
-    countdown();
-    timers.push(setInterval(countdown, 100));
+        /* progress bar glides on the compositor for the full
+           2 seconds; the count text changes only once */
+        if (barEl && barEl.animate && !reduced) {
+          barAnim = barEl.animate(
+            [{ transform:"scaleX(1)" }, { transform:"scaleX(0)" }],
+            { duration:DURATION, easing:"linear", fill:"forwards" });
+        }
+        timers.push(setTimeout(function(){
+          if (countEl) countEl.textContent = "Wishes close in 1 second";
+        }, 1000));
+        timers.push(setTimeout(closeBoom, DURATION));
+
+        /* focus the close button only once the entrance has
+           settled — no focus-ring flash, no scroll jump */
+        var closeBtn = document.getElementById("nyClose");
+        if (closeBtn) {
+          timers.push(setTimeout(function(){
+            if (open) closeBtn.focus({ preventScroll:true });
+          }, reduced ? 0 : 480));
+        }
+      });
+    });
   }
 
   var closeBtn2 = document.getElementById("nyClose");
@@ -5125,7 +5224,7 @@
   });
 
   function check(){
-    if (open) return;
+    if (open || closing) return;
     var win = nyWindow();
     if (win && shownKey !== win.key) {
       shownKey = win.key;
@@ -5136,8 +5235,9 @@
       showBoom(p.month === 1 ? p.year : p.year + 1, p.month !== 1);
     }
   }
-  /* first burst just after the splash, then watch for midnight */
-  setTimeout(check, 350);
+  /* first burst once the page itself has settled, then watch
+     for midnight */
+  setTimeout(check, 650);
   setInterval(check, 20000);
 })();
 </script>
