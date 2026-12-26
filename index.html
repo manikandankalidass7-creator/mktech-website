@@ -2295,6 +2295,230 @@
     #festFx{display:none}
   }
   @media print{ #festFx,.fest-garland,.fest-diyas,.logo-garland,.kutty-garland,.fest-spark{display:none!important} }
+
+  /* ---------- live IST date & time — top corner pill ---------- */
+  .ist-corner{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+  .ist-pill{
+    display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+    background:rgba(30,10,70,.42);border:1.5px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:8px 16px;color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 22px rgba(30,10,70,.28);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .ist-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none;animation:pulse 1.8s infinite}
+  .ist-date{font-weight:700;font-size:.93rem;letter-spacing:.01em}
+  .ist-pill .ist-sep{width:1px;height:18px;background:rgba(255,255,255,.45);flex:none}
+  .ist-time{
+    font-family:"Sora",sans-serif;font-weight:800;font-size:1.02rem;line-height:1;
+    color:#ffd23f;font-variant-numeric:tabular-nums;white-space:nowrap;
+    text-shadow:0 2px 12px rgba(255,178,36,.5);
+  }
+  .ist-sub{
+    display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 9px;
+    font-size:.76rem;font-weight:700;color:#ffe4f1;white-space:nowrap;
+    padding-right:16px;font-variant-numeric:tabular-nums;
+  }
+  .ist-sub .ist-open{color:#86efac}
+  .ist-sub .ist-open.closed{color:#fca5a5}
+  .ist-visitors{
+    display:inline-flex;align-items:center;gap:5px;color:#fff;
+    background:rgba(30,10,70,.42);border:1px solid rgba(255,255,255,.45);
+    border-radius:999px;padding:2px 11px 3px;font-size:.74rem;line-height:1.5;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+    animation:visitorPop .55s cubic-bezier(.18,1.55,.32,1) both;
+  }
+  .ist-visitors[hidden]{display:none}
+  .ist-visitors svg{color:#67e8f9;flex:none}
+  .ist-visitors b{
+    font-family:"Sora",sans-serif;font-weight:800;font-size:.86rem;color:#ffd23f;
+    font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(255,178,36,.5);
+  }
+  @keyframes visitorPop{from{opacity:0;transform:translateY(6px) scale(.85)}to{opacity:1;transform:none}}
+  .ist-mobile{display:none}
+  @media (max-width:1240px){
+    .header-actions .call-btn span{display:none}
+    .header-actions .call-btn{padding:10px 13px}
+  }
+  @media (max-width:1080px){
+    .ist-date{font-size:.86rem}
+    .ist-time{font-size:.94rem}
+    .ist-pill{padding:7px 13px;gap:7px}
+    .ist-sub{padding-right:13px}
+  }
+  @media (max-width:900px){
+    .ist-desktop{display:none}
+    .ist-mobile{
+      display:flex;grid-column:1/-1;order:4;justify-self:end;
+      margin:-2px 0 12px;
+    }
+    .searchbar{margin-bottom:8px}
+  }
+  @media (max-width:420px){
+    .ist-pill{padding:7px 12px;gap:7px}
+    .ist-date{font-size:.82rem}
+    .ist-time{font-size:.9rem}
+    .ist-sub{font-size:.72rem;padding-right:12px}
+  }
+
+  /* ---------- New Year boom wishes (30 seconds) ---------- */
+  body.ny-lock{overflow:hidden}
+  .ny-boom{
+    position:fixed;inset:0;z-index:300;display:grid;place-items:center;
+    padding:18px;overflow:hidden;
+    background:radial-gradient(900px 600px at 50% -10%,rgba(124,58,237,.55) 0%,transparent 60%),rgba(16,6,38,.88);
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  }
+  .ny-boom[hidden]{display:none}
+  .ny-boom.closing{opacity:0;transition:opacity .45s ease}
+  .ny-rays{
+    position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;pointer-events:none;
+    transform:translate(-50%,-50%);opacity:.32;
+    background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.55) 0deg 7deg,transparent 7deg 16deg);
+    -webkit-mask-image:radial-gradient(circle,#000 0%,transparent 62%);
+            mask-image:radial-gradient(circle,#000 0%,transparent 62%);
+    animation:nyRays 46s linear infinite;
+  }
+  @keyframes nyRays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  #nyFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+  .ny-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+  .ny-confetti i{
+    position:absolute;top:-4%;display:block;border-radius:2px;opacity:0;
+    animation:nyConfettiFall linear infinite;
+  }
+  @keyframes nyConfettiFall{
+    0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}
+    8%{opacity:1}
+    100%{transform:translate3d(var(--sway,0px),112vh,0) rotate(680deg);opacity:.9}
+  }
+  .ny-card{
+    position:relative;z-index:3;width:min(640px,100%);max-height:calc(100dvh - 36px);overflow:auto;
+    text-align:center;color:#fff;border-radius:34px;
+    padding:clamp(30px,5vw,48px) clamp(22px,5vw,46px) clamp(26px,4vw,38px);
+    background:
+      radial-gradient(520px 300px at 50% -18%,rgba(255,210,63,.5) 0%,transparent 58%),
+      radial-gradient(420px 280px at -8% 112%,rgba(6,182,212,.42) 0%,transparent 56%),
+      linear-gradient(158deg,#312e81 0%,#7c3aed 48%,#db2777 88%);
+    border:3px solid rgba(255,255,255,.85);
+    box-shadow:0 44px 100px rgba(0,0,0,.55),0 0 70px rgba(255,178,36,.4);
+    animation:nyBoomIn .75s cubic-bezier(.18,1.55,.32,1) both;
+  }
+  @keyframes nyBoomIn{
+    0%{opacity:0;transform:scale(.25) rotate(-5deg)}
+    55%{opacity:1;transform:scale(1.07) rotate(1.4deg)}
+    75%{transform:scale(.985) rotate(-.5deg)}
+    100%{opacity:1;transform:scale(1) rotate(0deg)}
+  }
+  .ny-close{
+    position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.16);color:#fff;
+    font-size:1.05rem;font-weight:800;cursor:pointer;font-family:inherit;
+    transition:background .15s,transform .15s var(--ease);
+  }
+  .ny-close:hover{background:rgba(255,255,255,.32);transform:scale(1.08)}
+  .ny-kicker{
+    display:inline-block;font-weight:800;font-size:.82rem;letter-spacing:.17em;text-transform:uppercase;
+    color:#5b3000;background:linear-gradient(160deg,#fde047,#fbbf24);
+    padding:8px 17px;border-radius:999px;box-shadow:0 12px 26px rgba(0,0,0,.3);
+  }
+  .ny-card h2{
+    font-size:clamp(2.5rem,8vw,4.1rem);font-weight:800;line-height:1.04;margin-top:20px;
+    text-shadow:0 5px 30px rgba(30,10,70,.5);
+  }
+  .ny-year{
+    display:block;font-family:"Sora",sans-serif;font-weight:800;line-height:1.02;
+    font-size:clamp(4.4rem,15vw,7.2rem);letter-spacing:.02em;
+    background:linear-gradient(180deg,#fff7d6 0%,#ffd23f 42%,#f59e0b 78%,#fde68a 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 8px 22px rgba(245,158,11,.5));
+    animation:nyYearPop 1.6s var(--ease) .35s both;
+  }
+  @keyframes nyYearPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:1}}
+  .ny-wish{
+    min-height:3.4em;display:grid;place-items:center;margin-top:14px;
+    font-size:clamp(1.08rem,3vw,1.32rem);font-weight:650;line-height:1.5;color:#fdf4ff;
+    transition:opacity .45s ease,transform .45s ease;
+  }
+  .ny-wish.fading{opacity:0;transform:translateY(10px)}
+  .ny-from{margin-top:8px;font-weight:700;color:#fde68a;font-size:.98rem}
+  .ny-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+  .ny-actions .btn{min-height:54px}
+  .ny-progress{
+    height:8px;border-radius:999px;background:rgba(255,255,255,.25);
+    margin-top:26px;overflow:hidden;
+  }
+  .ny-progress i{
+    display:block;height:100%;width:100%;border-radius:999px;
+    background:linear-gradient(90deg,#ffd23f,#f472b6,#67e8f9);
+  }
+  .ny-count{margin-top:9px;font-size:.85rem;font-weight:700;color:#e9d5ff;font-variant-numeric:tabular-nums}
+  @media (max-width:520px){
+    .ny-card{padding-top:68px}
+    .ny-kicker{font-size:.74rem;letter-spacing:.13em;padding:8px 14px}
+    .ny-actions .btn{flex:1 1 100%}
+    .ny-wish{min-height:4.6em}
+  }
+
+  /* ---------- trust & energy polish ---------- */
+  .trust{
+    position:relative;overflow:hidden;
+    border:2px solid #fff;
+    box-shadow:0 26px 56px rgba(190,24,93,.22);
+  }
+  .trust::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:6px;z-index:1;
+    background:linear-gradient(90deg,#f97316,#ec4899,#8b5cf6,#2563eb,#06b6d4,#22c55e);
+  }
+  .trust-item{transition:background .2s ease}
+  .trust-item:hover{background:#fdf2f8}
+  .trust-item .ticon{transition:transform .25s var(--ease)}
+  .trust-item:hover .ticon{transform:scale(1.12) rotate(-5deg)}
+  .trust-item .stars{display:inline-block;animation:starTwinkle 2.4s ease-in-out infinite}
+  @keyframes starTwinkle{0%,100%{transform:scale(1);text-shadow:0 0 0 rgba(245,158,11,0)}50%{transform:scale(1.08);text-shadow:0 0 14px rgba(245,158,11,.75)}}
+  .trust-badges{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px;
+  }
+  .trust-badge{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;
+    font-weight:800;font-size:.94rem;color:#fff;text-align:left;
+    padding:11px 18px;border-radius:999px;border:2px solid #fff;
+    box-shadow:0 14px 30px rgba(76,29,149,.24);
+    transition:transform .2s var(--ease),box-shadow .2s ease;
+  }
+  .trust-badge:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 20px 38px rgba(76,29,149,.32)}
+  .trust-badge svg{flex:none}
+  .trust-badge:nth-child(1){background:linear-gradient(140deg,#f97316,#e11d48)}
+  .trust-badge:nth-child(2){background:linear-gradient(140deg,#db2777,#8b5cf6)}
+  .trust-badge:nth-child(3){background:linear-gradient(140deg,#2563eb,#06b6d4)}
+  .trust-badge:nth-child(4){background:linear-gradient(140deg,#16a34a,#65a30d)}
+  .trust-badges.in .trust-badge{animation:chipPop .6s var(--spring) backwards}
+  .trust-badges.in .trust-badge:nth-child(2){animation-delay:.09s}
+  .trust-badges.in .trust-badge:nth-child(3){animation-delay:.18s}
+  .trust-badges.in .trust-badge:nth-child(4){animation-delay:.27s}
+  @media (max-width:560px){
+    .trust-badge{flex:1 1 100%;justify-content:center;font-size:.92rem}
+  }
+  .hero-points span{
+    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);
+    padding:8px 14px;border-radius:999px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    transition:background .18s,transform .18s var(--ease);
+  }
+  .hero-points span:hover{background:rgba(255,255,255,.28);transform:translateY(-2px)}
+  .hero .btn-wa{animation:waGlow 2.6s ease-in-out infinite}
+  @keyframes waGlow{0%,100%{box-shadow:0 16px 34px rgba(22,163,74,.45)}50%{box-shadow:0 16px 42px rgba(34,197,94,.75)}}
+  .rating-card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.26) 50%,transparent 65%);
+    transform:translateX(-120%);animation:shineSweep 4.8s ease-in-out infinite;
+  }
+  .rating-card .stars-big{display:inline-block;animation:starTwinkle 2.6s ease-in-out infinite}
+  .why-item:hover{box-shadow:0 20px 42px rgba(190,24,93,.18)}
+  .why-item .wicon{transition:transform .25s var(--ease)}
+  .why-item:hover .wicon{transform:scale(1.1) rotate(-5deg)}
+  @media (prefers-reduced-motion: reduce){
+    .ny-rays,.ny-confetti{display:none}
+    .ny-card,.ny-year{animation:none}
+  }
+  @media print{ .ny-boom{display:none!important} }
 </style>
 </head>
 <body>
@@ -2315,6 +2539,10 @@
       <button type="submit" class="search-btn">Search</button>
     </form>
     <div class="header-actions">
+      <div class="ist-corner ist-desktop" role="timer" aria-label="Current date and time in India, IST">
+        <span class="ist-pill"><i class="ist-dot" aria-hidden="true"></i><span class="ist-date" data-ist-date>India</span><span class="ist-sep" aria-hidden="true"></span><time class="ist-time" data-ist-time>--:--:-- IST</time></span>
+        <span class="ist-sub"><span class="ist-open" data-ist-open>Nachiyarkoil · India time</span><span class="ist-visitors" data-visitors hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b data-visitor-num>0</b> visitors</span></span>
+      </div>
       <a class="call-btn" href="tel:+917845919400" aria-label="Call MK Tech"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>78459 19400</span></a>
       <a class="wa-btn" href="https://wa.me/917845919400?text=Hello%20MK%20Tech%2C%20I%20would%20like%20details%20about%20your%20services." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>WhatsApp</a>
     </div>
@@ -2333,6 +2561,10 @@
       <a href="#enquiry">Enquiry</a>
       <span class="nav-strip-note">Service from ₹500</span>
     </nav>
+    <div class="ist-corner ist-mobile" role="timer" aria-label="Current date and time in India, IST">
+      <span class="ist-pill"><i class="ist-dot" aria-hidden="true"></i><span class="ist-date" data-ist-date>India</span><span class="ist-sep" aria-hidden="true"></span><time class="ist-time" data-ist-time>--:--:-- IST</time></span>
+      <span class="ist-sub"><span class="ist-open" data-ist-open>Nachiyarkoil · India time</span><span class="ist-visitors" data-visitors hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b data-visitor-num>0</b> visitors</span></span>
+    </div>
   </div>
 </header>
 
@@ -2554,6 +2786,12 @@
         <span class="ticon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></svg></span>
         <span><span class="big">AMC</span><strong>Maintenance Available</strong><span class="sub2">Annual Maintenance Contract for your installed systems</span></span>
       </div>
+    </div>
+    <div class="trust-badges reveal" aria-label="Why customers trust MK Tech">
+      <span class="trust-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.6 7 4.8-2.6 4.8 2.6-1.6-7"/></svg>Since 2016 · 10 Years in Nachiyarkoil</span>
+      <span class="trust-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/></svg>5.0 Rating · 22 Customer Reviews</span>
+      <span class="trust-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></svg>AMC &amp; Service Support After Installation</span>
+      <span class="trust-badge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3.5 12.5 12 4h8.5v8.5L12 21l-8.5-8.5Z"/><circle cx="16.5" cy="8.5" r="1.6"/></svg>Transparent Price · Confirm on WhatsApp Before You Buy</span>
     </div>
   </div>
 
@@ -3428,6 +3666,27 @@
   </div>
 </div>
 
+<!-- NEW YEAR BOOM WISHES — bursts in for 30 seconds in the New Year
+     window (26 Dec – 1 Jan, IST) on the website and customer app -->
+<div class="ny-boom" id="nyBoom" hidden role="dialog" aria-modal="true" aria-labelledby="nyBoomTitle">
+  <div class="ny-rays" aria-hidden="true"></div>
+  <canvas id="nyFx" aria-hidden="true"></canvas>
+  <div class="ny-confetti" id="nyConfetti" aria-hidden="true"></div>
+  <div class="ny-card">
+    <button type="button" class="ny-close" id="nyClose" aria-label="Close New Year wishes">✕</button>
+    <span class="ny-kicker">★ New Year Wishes ★</span>
+    <h2 id="nyBoomTitle">Happy New Year<span class="ny-year" id="nyYear">2027</span></h2>
+    <p class="ny-wish" id="nyWish">Wishing you and your family a happy, healthy and prosperous New Year!</p>
+    <p class="ny-from">— With love, MK Tech family · West Street, Nachiyarkoil</p>
+    <div class="ny-actions">
+      <a class="btn btn-wa" id="nyWa" href="https://wa.me/917845919400?text=Hello%20MK%20Tech%2C%20Happy%20New%20Year!" target="_blank" rel="noopener">Wish Us on WhatsApp</a>
+      <button type="button" class="btn btn-lime" id="nyContinue">Continue to Website</button>
+    </div>
+    <div class="ny-progress" aria-hidden="true"><i id="nyProgressBar"></i></div>
+    <p class="ny-count" id="nyCount">Wishes close in 30 seconds</p>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -3443,23 +3702,113 @@
   var track = document.getElementById("marqueeTrack");
   if (track) track.innerHTML += track.innerHTML;
 
-  /* live camera clock + open-now status (India time) */
+  /* live IST date & time (top corner) + camera clock + open-now status */
   var clock = document.getElementById("camClock");
   var openStatus = document.getElementById("openStatus");
   var openNote = document.getElementById("openNote");
+  var istDates = document.querySelectorAll("[data-ist-date]");
+  var istTimes = document.querySelectorAll("[data-ist-time]");
+  var istOpens = document.querySelectorAll("[data-ist-open]");
+  var istDateFmt = null, istTimeFmt = null, istHourFmt = null;
+  try {
+    istDateFmt = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kolkata", weekday:"short", day:"numeric", month:"short", year:"numeric"});
+    istTimeFmt = new Intl.DateTimeFormat("en-IN", {timeZone:"Asia/Kolkata", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true});
+    istHourFmt = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kolkata", hour:"2-digit", hour12:false});
+  } catch (e) { /* formatters stay null; static text remains */ }
   function tick(){
     try {
       var now = new Date();
-      var fmt = new Intl.DateTimeFormat("en-IN", {timeZone:"Asia/Kolkata", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true});
-      if (clock) clock.textContent = fmt.format(now).toUpperCase();
-      var hour = parseInt(new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kolkata", hour:"2-digit", hour12:false}).format(now), 10);
+      if (!istTimeFmt) return;
+      var timeText = istTimeFmt.format(now).toUpperCase();
+      if (clock) clock.textContent = timeText;
+      var dateText = istDateFmt.format(now);
+      istDates.forEach(function(el){ el.textContent = dateText; });
+      istTimes.forEach(function(el){ el.textContent = timeText + " IST"; });
+      var hour = parseInt(istHourFmt.format(now), 10) % 24;
       var open = hour >= 7 && hour < 21;
       if (openStatus) openStatus.textContent = open ? "● Open Now" : "Closed Now";
       if (openNote) openNote.textContent = open ? "Closes 9:00 PM today" : "Opens 7:00 AM";
+      istOpens.forEach(function(el){
+        el.textContent = open ? "● Shop open now · till 9:00 PM" : "Shop opens 7:00 AM · Nachiyarkoil";
+        el.classList.toggle("closed", !open);
+      });
     } catch (e) { /* keep static hours text */ }
   }
   tick();
   setInterval(tick, 1000);
+
+  /* real visitor count below the IST pill — stored in the free Supabase
+     enquiries table as the special __VISITORS__ row (count in note).
+     +1 once per browser session; shown only when the real count loads,
+     never a made-up number. */
+  (function visitorCount(){
+    var els = document.querySelectorAll("[data-visitors]");
+    if (!els.length || !window.fetch) return;
+    var dec = function(a){ return atob(a.join("")); };
+    var BASE = dec(["aHR0cHM6Ly96","ZXNybHJod3ds","YXNrcnRkd3Zo","bC5zdXBhYmFz","ZS5jby9yZXN0","L3YxLw=="]);
+    var KEY = dec(["c2JfcHVibGlz","aGFibGVfUWJo","WFV6bmtxQ1Mt","REhrVGFVMEdh","d19LX3BtOWVV","bA=="]);
+    function api(path, opt){
+      opt = opt || {};
+      return fetch(BASE + path, {
+        method: opt.method || "GET",
+        headers: { apikey: KEY, Authorization: "Bearer " + KEY,
+                   "Content-Type": "application/json", Prefer: "return=representation" },
+        body: opt.body
+      }).then(function(r){
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json().catch(function(){ return null; });
+      });
+    }
+    function show(count){
+      if (!(count > 0)) return;
+      els.forEach(function(el){
+        el.hidden = false;
+        el.setAttribute("aria-label", count.toLocaleString("en-IN") + " website visitors");
+        var num = el.querySelector("[data-visitor-num]");
+        if (!num) return;
+        if (reduced || count < 2) { num.textContent = count.toLocaleString("en-IN"); return; }
+        var start = null, dur = 900;
+        function step(ts){
+          if (!start) start = ts;
+          var p = Math.min(1, (ts - start) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          num.textContent = Math.max(1, Math.round(count * eased)).toLocaleString("en-IN");
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    var counted = false;
+    try { counted = sessionStorage.getItem("mktech_visit") === "1"; } catch (e) {}
+    function mark(){ try { sessionStorage.setItem("mktech_visit", "1"); } catch (e) {} }
+    function attempt(tries){
+      api("enquiries?select=id,note&service=eq.__VISITORS__&order=id.asc&limit=1")
+      .then(function(rows){
+        var row = rows && rows[0];
+        if (!row) {
+          if (counted) return null;
+          return api("enquiries", { method: "POST", body: JSON.stringify({
+            customer_name: "MK Tech", phone: "0000000000", service: "__VISITORS__",
+            area: "website", note: "1", status: "Done", assigned_to: "admin"
+          })}).then(function(){ mark(); show(1); });
+        }
+        var cur = parseInt(row.note, 10);
+        if (!(cur >= 0)) cur = 0;
+        if (counted) { show(cur); return null; }
+        var next = cur + 1;
+        var filter = "enquiries?id=eq." + row.id +
+          (row.note != null ? "&note=eq." + encodeURIComponent(row.note) : "");
+        return api(filter, { method: "PATCH", body: JSON.stringify({ note: String(next) }) })
+        .then(function(updated){
+          if (updated && updated.length) { mark(); show(next); }
+          else if (tries > 0) return attempt(tries - 1); /* someone else counted first — retry */
+          else show(cur);
+        });
+      })
+      .catch(function(){ /* offline / blocked: pill stays hidden, no fake count */ });
+    }
+    attempt(3);
+  })();
 
   /* reveal on scroll */
   var revealEls = document.querySelectorAll(".reveal");
@@ -4479,6 +4828,244 @@
   });
   var brand = document.querySelector(".brand");
   if (brand) brand.addEventListener("pointerdown", function(e) { pop(e.clientX, e.clientY); }, { passive: true });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* ============================================================
+     NEW YEAR BOOM WISHES — for 30 seconds.
+     Bursts in on the website and in the customer app (same page)
+     during the New Year window, 26 Dec – 1 Jan (IST), and again
+     at the stroke of midnight into 1 Jan if the page stays open.
+     Owner preview any time: ?nyboom=1
+     ============================================================ */
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var boom = document.getElementById("nyBoom");
+  if (!boom) return;
+  var yearEl = document.getElementById("nyYear");
+  var wishEl = document.getElementById("nyWish");
+  var kickerEl = boom.querySelector(".ny-kicker");
+  var countEl = document.getElementById("nyCount");
+  var barEl = document.getElementById("nyProgressBar");
+  var waEl = document.getElementById("nyWa");
+  var DURATION = 30000;
+  var shownKey = "";
+  var open = false;
+  var timers = [];
+  var rafId = 0;
+
+  function istParts(){
+    try {
+      var parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone:"Asia/Kolkata", year:"numeric", month:"numeric", day:"numeric"
+      }).formatToParts(new Date());
+      var out = {};
+      parts.forEach(function(p){ out[p.type] = parseInt(p.value, 10); });
+      return out;
+    } catch (e) {
+      var n = new Date();
+      return { year:n.getFullYear(), month:n.getMonth() + 1, day:n.getDate() };
+    }
+  }
+  /* returns {year, advance, key} inside the window, else null */
+  function nyWindow(){
+    var p = istParts();
+    if (p.month === 12 && p.day >= 26) {
+      return { year:p.year + 1, advance:true, key:p.year + "-12-" + p.day };
+    }
+    if (p.month === 1 && p.day === 1) {
+      return { year:p.year, advance:false, key:p.year + "-1-1" };
+    }
+    return null;
+  }
+  var preview = false;
+  try { preview = new URLSearchParams(window.location.search).get("nyboom") === "1"; } catch (e) {}
+
+  function wishesFor(year){
+    return [
+      "Wishing you and your family a happy, healthy and prosperous New Year " + year + "!",
+      "May " + year + " bring success, happiness and good health to your home.",
+      "Thank you for trusting MK Tech — your support made our year special.",
+      "May your home, shop and office stay safe and protected all through " + year + ".",
+      "New year, new beginnings — may every dream of yours come true in " + year + ".",
+      "Happy New Year " + year + " from our family to yours! Service starts from just ₹500."
+    ];
+  }
+
+  function buildConfetti(){
+    var layer = document.getElementById("nyConfetti");
+    if (!layer || reduced || layer.childNodes.length) return;
+    var colors = ["#ffd23f", "#ffffff", "#f472b6", "#4ade80", "#67e8f9", "#fb923c"];
+    for (var i = 0; i < 42; i++) {
+      var piece = document.createElement("i");
+      var size = 6 + Math.random() * 8;
+      piece.style.left = (Math.random() * 100) + "%";
+      piece.style.width = size + "px";
+      piece.style.height = (size * (i % 4 === 0 ? 2.1 : Math.random() > 0.5 ? 0.45 : 1)) + "px";
+      if (i % 3 === 0) piece.style.borderRadius = "50%";
+      piece.style.background = colors[i % colors.length];
+      piece.style.setProperty("--sway", ((Math.random() * 110) - 55) + "px");
+      piece.style.animationDuration = (3.4 + Math.random() * 3.2) + "s";
+      piece.style.animationDelay = (-Math.random() * 5) + "s";
+      layer.appendChild(piece);
+    }
+  }
+
+  /* fireworks canvas behind the wishes card */
+  var canvas = document.getElementById("nyFx");
+  var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  var sparks = [];
+  var W = 0, H = 0, lastBurst = 0;
+  var FW_COLORS = ["#ffd23f", "#f472b6", "#67e8f9", "#4ade80", "#ffffff", "#fb923c", "#c084fc"];
+  function sizeCanvas(){
+    if (!canvas) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function burst(x, y){
+    var color = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+    var n = 46 + Math.floor(Math.random() * 30);
+    for (var i = 0; i < n; i++) {
+      var angle = (Math.PI * 2 * i) / n + Math.random() * 0.14;
+      var speed = 1.6 + Math.random() * 4.6;
+      sparks.push({
+        x:x, y:y,
+        vx:Math.cos(angle) * speed, vy:Math.sin(angle) * speed,
+        life:1, decay:0.008 + Math.random() * 0.011,
+        color:Math.random() < 0.22 ? "#ffffff" : color,
+        r:1.4 + Math.random() * 2.1
+      });
+    }
+  }
+  function frame(t){
+    if (!open || !ctx) return;
+    ctx.clearRect(0, 0, W, H);
+    if (t - lastBurst > 680) {
+      lastBurst = t;
+      burst(W * (0.1 + Math.random() * 0.8), H * (0.1 + Math.random() * 0.42));
+      if (Math.random() < 0.45) {
+        burst(W * (0.1 + Math.random() * 0.8), H * (0.12 + Math.random() * 0.4));
+      }
+    }
+    ctx.globalCompositeOperation = "lighter";
+    sparks = sparks.filter(function(s){ return s.life > 0; });
+    sparks.forEach(function(s){
+      s.x += s.vx; s.y += s.vy;
+      s.vy += 0.045; s.vx *= 0.985; s.vy *= 0.99;
+      s.life -= s.decay;
+      ctx.globalAlpha = Math.max(s.life, 0);
+      ctx.fillStyle = s.color;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    rafId = requestAnimationFrame(frame);
+  }
+  window.addEventListener("resize", function(){ if (open) sizeCanvas(); });
+
+  function stopTimers(){
+    timers.forEach(function(id){ clearInterval(id); clearTimeout(id); });
+    timers = [];
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  function closeBoom(){
+    if (!open) return;
+    open = false;
+    stopTimers();
+    boom.classList.add("closing");
+    document.body.classList.remove("ny-lock");
+    setTimeout(function(){
+      boom.hidden = true;
+      boom.classList.remove("closing");
+      sparks = [];
+      if (ctx) ctx.clearRect(0, 0, W, H);
+    }, reduced ? 30 : 460);
+  }
+  function showBoom(year, advance){
+    if (open) return;
+    open = true;
+    if (yearEl) yearEl.textContent = String(year);
+    if (kickerEl) kickerEl.textContent = advance ? "★ Advance Wishes ★" : "★ New Year Wishes ★";
+    if (waEl) waEl.href = "https://wa.me/917845919400?text=" + encodeURIComponent(
+      "Hello MK Tech, Happy New Year " + year + "!");
+    var wishes = wishesFor(year);
+    var wi = 0;
+    if (wishEl) { wishEl.textContent = wishes[0]; wishEl.classList.remove("fading"); }
+    boom.hidden = false;
+    document.body.classList.add("ny-lock");
+    buildConfetti();
+    var closeBtn = document.getElementById("nyClose");
+    if (closeBtn) closeBtn.focus({ preventScroll:true });
+
+    if (ctx && !reduced) {
+      sizeCanvas();
+      sparks = [];
+      lastBurst = 0;
+      burst(W * 0.5, H * 0.3);
+      timers.push(setTimeout(function(){ burst(W * 0.2, H * 0.22); }, 260));
+      timers.push(setTimeout(function(){ burst(W * 0.8, H * 0.22); }, 480));
+      timers.push(setTimeout(function(){ burst(W * 0.35, H * 0.14); burst(W * 0.65, H * 0.14); }, 760));
+      rafId = requestAnimationFrame(frame);
+    }
+
+    /* rotate the wishes while the boom stays up */
+    timers.push(setInterval(function(){
+      wi = (wi + 1) % wishes.length;
+      if (!wishEl) return;
+      if (reduced) { wishEl.textContent = wishes[wi]; return; }
+      wishEl.classList.add("fading");
+      timers.push(setTimeout(function(){
+        wishEl.textContent = wishes[wi];
+        wishEl.classList.remove("fading");
+      }, 460));
+    }, 5000));
+
+    /* 30-second countdown, then the wishes close by themselves */
+    var endsAt = Date.now() + DURATION;
+    function countdown(){
+      var left = Math.max(endsAt - Date.now(), 0);
+      if (barEl) barEl.style.width = (left / DURATION * 100) + "%";
+      if (countEl) {
+        var secs = Math.ceil(left / 1000);
+        countEl.textContent = "Wishes close in " + secs + (secs === 1 ? " second" : " seconds");
+      }
+      if (left <= 0) closeBoom();
+    }
+    countdown();
+    timers.push(setInterval(countdown, 120));
+  }
+
+  var closeBtn2 = document.getElementById("nyClose");
+  var continueBtn = document.getElementById("nyContinue");
+  if (closeBtn2) closeBtn2.addEventListener("click", closeBoom);
+  if (continueBtn) continueBtn.addEventListener("click", closeBoom);
+  boom.addEventListener("click", function(e){ if (e.target === boom) closeBoom(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && open) closeBoom();
+  });
+
+  function check(){
+    if (open) return;
+    var win = nyWindow();
+    if (win && shownKey !== win.key) {
+      shownKey = win.key;
+      showBoom(win.year, win.advance);
+    } else if (preview && shownKey !== "preview") {
+      shownKey = "preview";
+      var p = istParts();
+      showBoom(p.month === 1 ? p.year : p.year + 1, p.month !== 1);
+    }
+  }
+  /* first burst just after the splash, then watch for midnight */
+  setTimeout(check, 1000);
+  setInterval(check, 1000);
 })();
 </script>
 </body>
