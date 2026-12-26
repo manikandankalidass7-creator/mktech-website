@@ -1315,6 +1315,55 @@
   footer .btn-apk{margin-top:16px;padding:14px 22px;min-height:54px;font-size:.98rem;color:#fff;text-decoration:none}
   footer .apk-note{margin-top:12px;font-size:.92rem}
 
+  /* scan-to-download QR card (customer app) */
+  .qr-card{
+    margin-top:52px;display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,46px);
+    align-items:center;background:#fff;border-radius:30px;
+    padding:clamp(26px,4vw,44px);color:#0a1626;position:relative;
+    border:2px solid transparent;
+    background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2563eb,#8b5cf6 45%,#ec4899 78%,#f97316) border-box;
+    box-shadow:0 28px 60px rgba(139,92,246,.24);
+  }
+  .qr-frame{position:relative;width:min(248px,72vw);margin:0 auto}
+  .qr-frame a{display:block;border-radius:22px;overflow:hidden;line-height:0;background:#fff;box-shadow:0 16px 38px rgba(10,22,38,.18);transition:transform .2s var(--ease)}
+  .qr-frame a:hover{transform:scale(1.02)}
+  .qr-frame svg{width:100%;height:auto;display:block}
+  .qr-frame .corner{position:absolute;width:34px;height:34px;border:5px solid #db2777;pointer-events:none;animation:qrCorner 2.4s ease-in-out infinite}
+  .qr-frame .c-tl{top:-13px;left:-13px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+  .qr-frame .c-tr{top:-13px;right:-13px;border-left:0;border-bottom:0;border-radius:0 14px 0 0;border-color:#2563eb}
+  .qr-frame .c-bl{bottom:-13px;left:-13px;border-right:0;border-top:0;border-radius:0 0 0 14px;border-color:#f97316}
+  .qr-frame .c-br{bottom:-13px;right:-13px;border-left:0;border-top:0;border-radius:0 0 14px 0;border-color:#8b5cf6}
+  @keyframes qrCorner{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+  .qr-copy .kicker{
+    display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:.8rem;
+    letter-spacing:.16em;text-transform:uppercase;color:#be185d;margin-bottom:12px;
+  }
+  .qr-copy .kicker::before{content:"";width:30px;height:3px;border-radius:2px;background:linear-gradient(90deg,#2563eb,#ec4899)}
+  .qr-copy h3{font-size:clamp(1.65rem,3.4vw,2.3rem);font-weight:800}
+  .qr-copy h3 .accent{background:linear-gradient(92deg,#2563eb,#8b5cf6 45%,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .qr-copy>p{color:#43546b;margin-top:12px;font-size:1.05rem;max-width:34rem}
+  .qr-steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .qr-steps span{
+    display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.95rem;
+    background:#fdf2f8;border:1px solid #fbcfe8;border-radius:999px;padding:9px 16px 9px 10px;
+  }
+  .qr-steps b{
+    width:27px;height:27px;flex:none;border-radius:50%;display:grid;place-items:center;
+    color:#fff;font-family:"Sora",sans-serif;font-size:.85rem;
+  }
+  .qr-steps span:nth-child(1) b{background:linear-gradient(150deg,#f472b6,#db2777)}
+  .qr-steps span:nth-child(2) b{background:linear-gradient(150deg,#38bdf8,#2563eb)}
+  .qr-steps span:nth-child(3) b{background:linear-gradient(150deg,#fbbf24,#f97316)}
+  .qr-copy .cta-row{margin-top:24px;align-items:center}
+  .qr-tap-note{color:#43546b;font-weight:650;font-size:.95rem}
+  @media (max-width:760px){
+    .qr-card{grid-template-columns:1fr;text-align:center}
+    .qr-copy .kicker{justify-content:center}
+    .qr-copy>p{margin-inline:auto}
+    .qr-steps{justify-content:center}
+    .qr-copy .cta-row{justify-content:center}
+  }
+
   /* why us */
   .why{background:linear-gradient(180deg,#fdf2f8,#eff6ff);border-block:0}
   .rating-card{background:radial-gradient(480px 300px at 110% -10%,rgba(255,210,63,.55) 0%,transparent 56%),linear-gradient(150deg,#f97316,#ec4899 55%,#8b5cf6)}
@@ -3050,6 +3099,32 @@
               <span>Biometric<b>Ask price</b></span><span>PoE Switch<b>₹3,399</b></span>
             </div>
             <div class="phone-nav"><span class="on">Home</span><span>Services</span><span>Prices</span><span>Enquiry</span><span>Call</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCAN TO DOWNLOAD — customer app QR -->
+      <div class="qr-card reveal">
+        <div class="qr-frame">
+          <span class="corner c-tl" aria-hidden="true"></span><span class="corner c-tr" aria-hidden="true"></span>
+          <span class="corner c-bl" aria-hidden="true"></span><span class="corner c-br" aria-hidden="true"></span>
+          <a href="https://mktech.dpdns.org/MK-Tech.apk" rel="noopener" aria-label="Download the MK Tech customer app (free APK)"><svg viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code — scan to download the MK Tech customer app"><rect width="37" height="37" fill="#ffffff"/><path d="M4 4h7v1h-7zM14 4h2v1h-2zM17 4h5v1h-5zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM20 5h3v1h-3zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h2v1h-2zM22 6h3v1h-3zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM18 7h4v1h-4zM23 7h2v1h-2zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h3v1h-3zM20 8h1v1h-1zM22 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h3v1h-3zM17 9h2v1h-2zM21 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM14 11h4v1h-4zM23 11h2v1h-2zM4 12h1v1h-1zM10 12h1v1h-1zM12 12h2v1h-2zM16 12h1v1h-1zM18 12h6v1h-6zM25 12h2v1h-2zM29 12h3v1h-3zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h2v1h-2zM14 13h2v1h-2zM18 13h2v1h-2zM21 13h4v1h-4zM27 13h2v1h-2zM30 13h2v1h-2zM4 14h2v1h-2zM8 14h3v1h-3zM12 14h1v1h-1zM19 14h3v1h-3zM24 14h2v1h-2zM27 14h2v1h-2zM5 15h1v1h-1zM7 15h2v1h-2zM11 15h2v1h-2zM14 15h2v1h-2zM18 15h1v1h-1zM23 15h1v1h-1zM25 15h5v1h-5zM5 16h6v1h-6zM12 16h2v1h-2zM16 16h6v1h-6zM23 16h1v1h-1zM26 16h2v1h-2zM32 16h1v1h-1zM4 17h2v1h-2zM7 17h3v1h-3zM13 17h1v1h-1zM16 17h9v1h-9zM26 17h3v1h-3zM31 17h2v1h-2zM5 18h1v1h-1zM7 18h2v1h-2zM10 18h1v1h-1zM12 18h1v1h-1zM15 18h5v1h-5zM25 18h2v1h-2zM28 18h3v1h-3zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM17 19h3v1h-3zM23 19h1v1h-1zM26 19h3v1h-3zM30 19h1v1h-1zM32 19h1v1h-1zM4 20h2v1h-2zM8 20h1v1h-1zM10 20h6v1h-6zM18 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM29 20h2v1h-2zM4 21h1v1h-1zM7 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM21 21h4v1h-4zM26 21h3v1h-3zM30 21h3v1h-3zM4 22h3v1h-3zM8 22h3v1h-3zM13 22h1v1h-1zM16 22h5v1h-5zM22 22h3v1h-3zM29 22h1v1h-1zM32 22h1v1h-1zM4 23h1v1h-1zM9 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h2v1h-2zM13 24h1v1h-1zM15 24h2v1h-2zM21 24h2v1h-2zM24 24h5v1h-5zM30 24h3v1h-3zM12 25h1v1h-1zM14 25h2v1h-2zM17 25h1v1h-1zM19 25h1v1h-1zM21 25h2v1h-2zM24 25h1v1h-1zM28 25h2v1h-2zM4 26h7v1h-7zM13 26h1v1h-1zM16 26h5v1h-5zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM23 27h2v1h-2zM28 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM15 28h3v1h-3zM19 28h3v1h-3zM23 28h7v1h-7zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM19 29h2v1h-2zM25 29h1v1h-1zM29 29h2v1h-2zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h2v1h-2zM25 30h7v1h-7zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM18 31h1v1h-1zM22 31h2v1h-2zM25 31h6v1h-6zM32 31h1v1h-1zM4 32h7v1h-7zM12 32h3v1h-3zM17 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1z" fill="#0a1626"/></svg></a>
+        </div>
+        <div class="qr-copy">
+          <span class="kicker">Customer App QR</span>
+          <h3>Scan to Download the <span class="accent">MK Tech App</span></h3>
+          <p>Point your phone camera at the QR code and tap the link — the free MK Tech customer app downloads straight to your phone. Services, camera prices and WhatsApp enquiry, one tap away.</p>
+          <div class="qr-steps">
+            <span><b>1</b>Open phone camera</span>
+            <span><b>2</b>Scan the QR code</span>
+            <span><b>3</b>Tap link &amp; install</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-apk" href="https://mktech.dpdns.org/MK-Tech.apk" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              Download Mobile App (Free APK)
+            </a>
+            <span class="qr-tap-note">Already on your phone? Tap the QR code itself.</span>
           </div>
         </div>
       </div>
