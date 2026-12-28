@@ -3727,6 +3727,103 @@
   </section>
 
   <!-- ENQUIRY -->
+<!-- MK Tech Online Order System v1 (2026-12-28) -->
+<section id="order" style="padding:28px 16px;max-width:980px;margin:auto">
+<style>
+#order .ocard{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 35px rgba(20,30,90,.13);color:#17204a}
+#order h2{margin:0 0 6px;font-size:28px} #order .sub{color:#5a648c;margin-bottom:16px}
+#order .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+#order .item{border:2px solid #e6e9ff;border-radius:16px;padding:14px}
+#order .item b{display:block} #order .price{color:#6d28d9;font-weight:800;font-size:20px}
+#order label{display:block;font-weight:700;margin:12px 0 5px} #order input,#order textarea,#order select{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #cfd6f5;border-radius:12px;font:inherit}
+#order .qty{display:flex;align-items:center;gap:10px;margin-top:8px} #order .qty button{width:36px;height:36px;border:0;border-radius:10px;background:#eef0ff;font-size:20px;font-weight:800}
+#order .btn{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#9333ea,#ec4899);color:#fff;font-weight:800;font-size:17px;margin-top:16px}
+#order .btn2{background:#eef0ff;color:#25306b} #order .msg{margin-top:12px;font-weight:700} #order .track{margin-top:18px;border-top:1px solid #e6e9ff;padding-top:16px}
+#order .step{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef0ff;margin:3px;font-weight:700} #order .step.on{background:#dcfce7}
+</style>
+<div class="ocard">
+<h2>🛒 Order Online</h2><div class="sub">Order cameras &amp; accessories, book a service, and track your order. Pay by UPI, or Cash on Delivery within Kumbakonam only.</div>
+<div class="grid" id="ordItems"></div>
+<label>Your Name</label><input id="ordName" autocomplete="name" placeholder="Full name">
+<label>Mobile Number</label><input id="ordPhone" inputmode="tel" maxlength="10" autocomplete="tel" placeholder="10-digit mobile">
+<label>Delivery Address</label><textarea id="ordAddr" rows="3" autocomplete="street-address" placeholder="Door no, street, area"></textarea>
+<label>City / Area</label><input id="ordArea" placeholder="e.g. Kumbakonam">
+<label>Pincode</label><input id="ordPin" inputmode="numeric" maxlength="6" placeholder="6-digit pincode">
+<label>Landmark (optional)</label><input id="ordLand" placeholder="Near...">
+<label>Payment Method</label>
+<select id="ordPay"><option value="UPI">UPI (pay &amp; enter reference)</option><option value="COD">Cash on Delivery — Kumbakonam only</option></select>
+<div id="ordUpiBox"><label>UPI Transaction / UTR Reference</label><input id="ordUtr" placeholder="Pay to 78459 19400 by UPI, then enter reference">
+<div class="sub">Please pay the total by UPI to our shop number <b>78459 19400</b>, then enter the transaction reference. We verify and confirm your order.</div></div>
+<div class="msg" id="ordTotal">Total: ₹0</div>
+<button class="btn" onclick="mkPlaceOrder()">Place Order</button>
+<div class="msg" id="ordMsg"></div>
+<div class="track"><h3>📦 Track / Manage Your Order</h3>
+<label>Order Code</label><input id="trkCode" placeholder="MKT-XXXXXX">
+<label>Mobile Number</label><input id="trkPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
+<button class="btn btn2" onclick="mkTrack()">Track Order</button>
+<div class="msg" id="trkOut"></div>
+<label>Support Message</label><textarea id="supMsg" rows="2" placeholder="Message for MK Tech support"></textarea>
+<button class="btn btn2" onclick="mkSupport()">Send Support Message</button>
+<button class="btn btn2" onclick="mkCancelReq()">Request Cancellation</button>
+<div class="sub">Your delivery address is saved only until delivery or cancellation, then deleted automatically. Cancellation &amp; refund status will show in tracking after our team updates it.</div>
+</div></div>
+<script>
+(function(){
+var ITEMS=[["WiFi CCTV Camera",2399],["CCTV Dome Camera",1550],["4-Channel DVR + 4 Camera Kit",8681],["8-Port PoE Switch",3399],["Service Booking (starts from)",500]];
+var qty=ITEMS.map(function(){return 0});
+var dec=function(a){return atob(a.join(""))};
+var BASE=dec(["aHR0cHM6Ly96","ZXNybHJod3ds","YXNrcnRkd3Zo","bC5zdXBhYmFz","ZS5jby9yZXN0","L3YxLw=="]);
+var KEY=dec(["c2JfcHVibGlz","aGFibGVfUWJo","WFV6bmtxQ1Mt","REhrVGFVMEdh","d19LX3BtOWVV","bA=="]);
+function api(p,o){o=o||{};return fetch(BASE+p,{method:o.method||"GET",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=representation"},body:o.body}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json().catch(function(){return null})})}
+function $(id){return document.getElementById(id)} function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function total(){return qty.reduce(function(a,q,i){return a+q*ITEMS[i][1]},0)}
+function render(){ $("ordItems").innerHTML=ITEMS.map(function(it,i){return '<div class="item"><b>'+esc(it[0])+'</b><span class="price">₹'+it[1].toLocaleString("en-IN")+'</span><div>MK Tech Special Price</div><div class="qty"><button onclick="mkQty('+i+',-1)">−</button><b>'+qty[i]+'</b><button onclick="mkQty('+i+',1)">+</button></div></div>'}).join("");
+ $("ordTotal").textContent="Total: ₹"+total().toLocaleString("en-IN"); $("ordUpiBox").style.display=$("ordPay").value==="UPI"?"":"none"; }
+window.mkQty=function(i,d){qty[i]=Math.max(0,Math.min(20,qty[i]+d));render()};
+$("ordPay").onchange=render;
+try{var sv=JSON.parse(localStorage.getItem("mktech_customer")||"null");if(sv){$("ordName").value=sv.name||"";$("ordPhone").value=sv.phone||"";$("ordAddr").value=sv.address||"";$("ordArea").value=sv.area||"";$("ordPin").value=sv.pin||"";$("ordLand").value=sv.landmark||"";$("trkPhone").value=sv.phone||""}}catch(e){}
+render();
+function isKumbakonam(area,pin){return /kumbakonam/i.test(area||"")||/^61200[1-9]$/.test(pin||"")}
+window.mkPlaceOrder=function(){
+ var name=$("ordName").value.trim(),phone=$("ordPhone").value.replace(/\D/g,"").slice(-10),addr=$("ordAddr").value.trim(),area=$("ordArea").value.trim(),pin=$("ordPin").value.trim(),pay=$("ordPay").value,utr=$("ordUtr").value.trim();
+ if(total()<=0){$("ordMsg").textContent="Please select at least one item.";return}
+ if(!name||phone.length!==10||!addr||!area||!/^\d{6}$/.test(pin)){$("ordMsg").textContent="Please fill name, 10-digit mobile, delivery address, area and pincode.";return}
+ if(pay==="COD"&&!isKumbakonam(area,pin)){$("ordMsg").textContent="Cash on Delivery is available within Kumbakonam only. Please choose UPI.";return}
+ if(pay==="UPI"&&utr.length<6){$("ordMsg").textContent="Please pay by UPI and enter the transaction reference.";return}
+ var code="MKT-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ var order={code:code,items:ITEMS.map(function(it,i){return{name:it[0],rate:it[1],qty:qty[i]}}).filter(function(x){return x.qty>0}),total:total(),payment:pay,utr:pay==="UPI"?utr:"",paymentStatus:pay==="UPI"?"Verification Pending":"COD Pending",status:"Booked",address:addr,area:area,pin:pin,landmark:$("ordLand").value.trim(),refundStatus:"None",refundAmount:0,support:[],history:[{status:"Booked",at:new Date().toISOString()}],createdAt:new Date().toISOString()};
+ try{localStorage.setItem("mktech_customer",JSON.stringify({name:name,phone:phone,address:addr,area:area,pin:pin,landmark:order.landmark}))}catch(e){}
+ $("ordMsg").textContent="Placing your order...";
+ api("enquiries",{method:"POST",body:JSON.stringify({customer_name:name,phone:phone,service:"__ORDER__",area:area,note:JSON.stringify(order),status:"New",assigned_to:""})})
+ .then(function(){$("ordMsg").innerHTML="✅ Order placed! Your Order Code is <b>"+code+"</b>. Save it for tracking.";$("trkCode").value=code;$("trkPhone").value=phone;})
+ .catch(function(){$("ordMsg").textContent="Could not place the order. Please check internet and try again, or WhatsApp us."});
+};
+var cur=null;
+function findOrder(){var code=$("trkCode").value.trim().toUpperCase(),phone=$("trkPhone").value.replace(/\D/g,"").slice(-10);
+ if(!code||phone.length!==10)return Promise.reject("Enter order code and 10-digit mobile.");
+ return api("enquiries?select=*&service=eq.__ORDER__&phone=eq."+phone+"&order=created_at.desc&limit=50").then(function(rows){
+  for(var i=0;i<(rows||[]).length;i++){try{var o=JSON.parse(rows[i].note);if(o.code===code){cur={row:rows[i],order:o};return cur}}catch(e){}}
+  throw "Order not found. Check code and mobile number.";}).then(function(c){
+  if((c.order.status==="Delivered"||c.order.status==="Cancelled")&&(c.order.address||c.order.landmark)){
+   c.order.address="";c.order.landmark="";c.order.addressDeleted=true;c.order.addressDeletedAt=new Date().toISOString();
+   return api("enquiries?id=eq."+c.row.id,{method:"PATCH",body:JSON.stringify({note:JSON.stringify(c.order)})}).then(function(){return c}).catch(function(){return c});
+  } return c;});}
+function show(o){var steps=["Booked","Confirmed","Packed","Out for Delivery","Delivered"];var idx=steps.indexOf(o.status);
+ $("trkOut").innerHTML="<b>"+esc(o.code)+"</b> • ₹"+Number(o.total).toLocaleString("en-IN")+" • "+esc(o.payment)+" • Payment: "+esc(o.paymentStatus)+"<br>"+
+ steps.map(function(s,i){return '<span class="step'+(i<=idx?" on":"")+'">'+s+'</span>'}).join("")+
+ (o.status==="Cancelled"||o.status==="Cancellation Requested"?"<br>Status: <b>"+esc(o.status)+"</b>":"")+
+ "<br>Refund: <b>"+esc(o.refundStatus||"None")+"</b>"+(o.refundAmount?" ₹"+Number(o.refundAmount).toLocaleString("en-IN"):"")+
+ ((o.support||[]).length?"<br><b>Support:</b><br>"+o.support.map(function(m){return esc(m.from)+": "+esc(m.text)}).join("<br>"):"");}
+window.mkTrack=function(){$("trkOut").textContent="Checking...";findOrder().then(function(c){show(c.order)}).catch(function(e){$("trkOut").textContent=String(e&&e.message||e)})};
+function saveCur(){$("trkOut").textContent="Updating...";return api("enquiries?id=eq."+cur.row.id,{method:"PATCH",body:JSON.stringify({note:JSON.stringify(cur.order)})}).then(function(){show(cur.order)})}
+window.mkSupport=function(){var t=$("supMsg").value.trim();if(!t){$("trkOut").textContent="Enter a support message.";return}
+ findOrder().then(function(c){c.order.support=c.order.support||[];c.order.support.push({from:"Customer",text:t,at:new Date().toISOString()});$("supMsg").value="";return saveCur()}).catch(function(e){$("trkOut").textContent="Could not send. "+String(e&&e.message||e)})};
+window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="Delivered"){$("trkOut").textContent="Delivered orders cannot be cancelled online. Please contact support.";return}
+ c.order.status="Cancellation Requested";c.order.history=c.order.history||[];c.order.history.push({status:"Cancellation Requested",at:new Date().toISOString()});return saveCur()}).catch(function(e){$("trkOut").textContent=String(e&&e.message||e)})};
+})();
+</script>
+</section>
+
   <section id="enquiry" style="padding-top:8px">
     <div class="wrap">
       <div class="enquiry reveal">
@@ -3910,6 +4007,7 @@
   <a href="#top" data-nav="top" class="active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9Z"/></svg>Home</a>
   <a href="#services" data-nav="services"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 8.5 15 5l2.2 5.4L5.2 14 3 8.5Z"/><path d="M15 5l3.5-1.2 2.2 5.4L17.2 10.4"/><circle cx="17.6" cy="10.6" r="1.6"/><path d="M8 13.5V17a3 3 0 0 0 3 3h6"/></svg>Services</a>
   <a href="#prices" data-nav="prices"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3.5 12.5 12 4h8.5v8.5L12 21l-8.5-8.5Z"/><circle cx="16.5" cy="8.5" r="1.6"/></svg>Prices</a>
+  <a href="#order" data-nav="order">🛒 Order</a>
   <a href="#enquiry" data-nav="enquiry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>Enquiry</a>
   <a href="tel:+917845919400"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
 </nav>
