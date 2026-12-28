@@ -3941,6 +3941,39 @@ window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="
       </div>
     </div>
   </section>
+
+<!-- MK Tech Product Detail (2026-12-28) -->
+<section id="product-detail" data-mk-panel="product" style="padding:28px 16px;max-width:980px;margin:auto">
+<style>
+#product-detail .pd-card{background:#fff;border-radius:22px;box-shadow:0 12px 38px rgba(20,30,90,.14);overflow:hidden;color:#17204a}
+#product-detail .pd-img{background:linear-gradient(135deg,#0d2f52,#174a7d);min-height:220px;display:flex;align-items:center;justify-content:center}
+#product-detail .pd-img svg{width:100%;height:auto;max-height:340px;display:block}
+#product-detail .pd-img .pd-emoji{font-size:110px;padding:44px 0}
+#product-detail .pd-body{padding:24px}
+#product-detail .pd-back{background:#eef1ff;color:#25306b;border:0;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;margin-bottom:14px}
+#product-detail h2{margin:0 0 4px;font-size:30px}
+#product-detail .pd-sub{color:#5a6690;font-weight:700;margin-bottom:14px}
+#product-detail .pd-price{font-size:32px;font-weight:900;color:#7c2d9e}
+#product-detail .pd-price small{font-size:14px;color:#5a6690;font-weight:800}
+#product-detail table{width:100%;border-collapse:collapse;margin:18px 0}
+#product-detail td{padding:11px 12px;border-bottom:1px solid #e6e9ff;vertical-align:top}
+#product-detail td:first-child{font-weight:800;color:#25306b;width:38%;background:#f7f8ff}
+#product-detail .pd-order{display:block;text-align:center;background:linear-gradient(90deg,#2563eb,#9333ea,#ec4899);color:#fff;font-weight:900;font-size:18px;padding:16px;border:0;border-radius:16px;cursor:pointer;width:100%}
+#product-detail .pd-note{color:#5a6690;margin-top:12px;text-align:center;font-weight:600}
+.mk-view-specs{display:inline-block;margin-top:10px;background:#eef1ff;color:#5b21b6;font-weight:900;padding:8px 16px;border-radius:999px;border:0;cursor:pointer}
+.compare-card,.equip-card{cursor:pointer}
+</style>
+<div class="pd-card">
+<div class="pd-img" id="pdImg"></div>
+<div class="pd-body">
+<button class="pd-back" onclick="mkProductBack()">← Back</button>
+<h2 id="pdName"></h2><div class="pd-sub" id="pdSub"></div>
+<div class="pd-price" id="pdPrice"></div>
+<table id="pdSpecs"></table>
+<button class="pd-order" id="pdOrderBtn" onclick="mkProductOrder()">🛒 Order This Item</button>
+<div class="pd-note">UPI payment · Cash on Delivery within Kumbakonam · Installation by MK Tech, Nachiyarkoil</div>
+</div></div>
+</section>
 </main>
 
 <footer>
@@ -5414,5 +5447,68 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#
 var h=location.hash.slice(1);show(map[h]?h:(anchorTab[h]||'home'),false);
 if(anchorTab[h]&&!map[h])setTimeout(function(){var el=document.getElementById(h);if(el)el.scrollIntoView()},300);
 })();
-</script></body>
+</script><script id="mk-product-detail">
+(function(){
+var PRODUCTS={
+ wifi:{idx:0,name:"CP PLUS CP-E24Q WiFi CCTV Camera",sub:"2MP WiFi Camera · 360° View",price:"₹2,399",emoji:"📷",specs:[["Model","CP PLUS CP-E24Q"],["Camera","2MP WiFi CCTV camera"],["View","360° coverage"],["Watch on","Mobile phone"],["Best for","Home, shop and office"],["Installation","Available by MK Tech"],["MK Tech Price","₹2,399"]]},
+ dome:{idx:1,name:"Hikvision CCTV Dome Camera",sub:"DS-2CE5ADOT-ITP/ECO · 2MP",price:"₹1,550",emoji:"📹",specs:[["Model","Hikvision DS-2CE5ADOT-ITP/ECO"],["Camera","2MP dome camera"],["Fitting","Neat ceiling fitting"],["Best for","Shops and offices"],["Installation","Available by MK Tech"],["MK Tech Price","₹1,550"]]},
+ dvr:{idx:2,name:"Hikvision 4-Camera DVR Kit",sub:"4-Channel DVR + 4 Cameras · No HDD",price:"₹8,681",emoji:"🎥",specs:[["Kit","4-channel DVR + 4 cameras"],["Recording","Recording and playback"],["Hard disk","No HDD included — ask MK Tech for HDD options"],["Best for","Full home / shop coverage"],["Installation","Available by MK Tech"],["MK Tech Price","₹8,681"]]},
+ poe:{idx:3,name:"TP-Link PoE Switch",sub:"LS1210P · 8-Port PoE Switch",price:"₹3,399",emoji:"🔌",specs:[["Model","TP-Link LS1210P"],["Ports","8-port PoE switch"],["Use","Power + data in one cable for IP cameras"],["Best for","IP camera and access point setups"],["Setup","Neat installation and setup by MK Tech"],["MK Tech Price","₹3,399"]]},
+ service:{idx:4,name:"MK Tech Service Booking",sub:"CCTV · WiFi · Biometric · Network · AMC",price:"₹500",emoji:"🛠",specs:[["Service starts from","₹500"],["Services","CCTV, WiFi camera, biometric, network access points, intercom, internal network, GPS and sensor installation"],["AMC","Annual Maintenance Contract available"],["Area","Nachiyarkoil and Kumbakonam"],["Shop","MK Tech, 1032 West Street, Nachiyarkoil"],["Contact","WhatsApp +91 78459 19400"]]}
+};
+var cur=null,prevTab="prices";
+function keyFromText(t){t=(t||"").toLowerCase();
+ if(/cp-e24q|wifi.*camera|wifi ptz/.test(t))return"wifi";
+ if(/dome/.test(t))return"dome";
+ if(/dvr|4-camera|4 camera/.test(t))return"dvr";
+ if(/poe/.test(t))return"poe";
+ if(/service booking/.test(t))return"service";
+ return null}
+function currentTab(){var b=document.querySelector(".mk-tab.on");return b?b.dataset.mkTab:"prices"}
+window.mkOpenProduct=function(key,card){
+ var pr=PRODUCTS[key];if(!pr)return;cur=key;
+ var ct=currentTab();if(ct&&ct!=="product")prevTab=ct;
+ document.getElementById("pdName").textContent=pr.name;
+ document.getElementById("pdSub").textContent=pr.sub;
+ document.getElementById("pdPrice").innerHTML=pr.price+' <small>MK Tech Special Price</small>';
+ document.getElementById("pdSpecs").innerHTML=pr.specs.map(function(r){return"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td></tr>"}).join("");
+ var img=document.getElementById("pdImg");img.innerHTML='<span class="pd-emoji">'+pr.emoji+"</span>";
+ if(card){var v=card.querySelector(".equip-visual svg");if(v)img.innerHTML=v.outerHTML}
+ document.querySelectorAll("[data-mk-panel]").forEach(function(el){el.classList.toggle("mk-show",el.id==="product-detail")});
+ document.querySelectorAll(".mk-tab").forEach(function(b){b.classList.toggle("on",b.dataset.mkTab===prevTab)});
+ history.replaceState(null,"","#product-"+key);
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+window.mkProductBack=function(){
+ var b=document.querySelector('.mk-tab[data-mk-tab="'+prevTab+'"]')||document.querySelector('.mk-tab[data-mk-tab="prices"]');
+ if(b)b.click();
+};
+window.mkProductOrder=function(){
+ if(!cur)return;var pr=PRODUCTS[cur];
+ if(window.mkQty)window.mkQty(pr.idx,1);
+ var b=document.querySelector('.mk-tab[data-mk-tab="order"]');if(b)b.click();
+};
+/* View Specs buttons on price/equipment cards */
+document.querySelectorAll(".compare-card,.equip-card").forEach(function(card){
+ var k=keyFromText(card.textContent);if(!k)return;
+ card.setAttribute("data-mk-product",k);
+ var body=card.querySelector(".equip-body")||card;
+ var btn=document.createElement("button");btn.type="button";btn.className="mk-view-specs";btn.textContent="View Specs ›";
+ btn.onclick=function(e){e.stopPropagation();mkOpenProduct(k,card)};
+ body.appendChild(btn);
+});
+/* Click anywhere on card (except links/buttons) opens specs */
+document.addEventListener("click",function(e){
+ if(e.target.closest("a,button,input,select,textarea,label"))return;
+ var card=e.target.closest(".compare-card,.equip-card,#order .item");
+ if(!card)return;
+ var k=card.getAttribute("data-mk-product")||keyFromText(card.textContent);
+ if(k)mkOpenProduct(k,card);
+});
+/* Deep link #product-wifi etc */
+var h=location.hash.replace("#product-","");
+if(PRODUCTS[h])setTimeout(function(){mkOpenProduct(h,null)},350);
+})();
+</script>
+
 </html>
