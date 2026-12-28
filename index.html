@@ -3832,7 +3832,7 @@ function render(){ $("ordItems").innerHTML=ITEMS.map(function(it,i){return '<div
  $("ordTotal").textContent="Total: ₹"+total().toLocaleString("en-IN"); $("ordUpiBox").style.display=$("ordPay").value==="UPI"?"":"none"; }
 window.mkQty=function(i,d){qty[i]=Math.max(0,Math.min(20,qty[i]+d));render()};
 $("ordPay").onchange=render;
-try{var sv=JSON.parse(localStorage.getItem("mktech_customer")||"null");if(sv){$("ordName").value=sv.name||"";$("ordPhone").value=sv.phone||"";$("ordAddr").value=sv.address||"";$("ordArea").value=sv.area||"";$("ordPin").value=sv.pin||"";$("ordLand").value=sv.landmark||"";$("trkPhone").value=sv.phone||""}}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("mktech_customer")||"null");if(sv){$("ordName").value=sv.name||"";$("ordPhone").value=sv.phone||"";$("ordArea").value=sv.area||"";$("ordPin").value=sv.pin||"";$("trkPhone").value=sv.phone||"";try{localStorage.setItem("mktech_customer",JSON.stringify({name:sv.name||"",phone:sv.phone||"",area:sv.area||"",pin:sv.pin||""}))}catch(e){}}}catch(e){}
 render();
 var KUMBA_PINS={"612001":1,"612002":1,"612003":1,"612101":1,"612102":1,"612103":1,"612104":1,"612105":1,"612106":1,"612107":1,"612108":1};
 function isKumbaPin(pin){return !!KUMBA_PINS[pin||""]}
@@ -3841,9 +3841,9 @@ function fail(msg,id){$("ordMsg").innerHTML="⚠️ "+esc(msg);if(id&&$(id)){$(i
 window.mkPlaceOrder=function(){
  var name=$("ordName").value.trim(),phone=$("ordPhone").value.replace(/\D/g,"").slice(-10),addr=$("ordAddr").value.trim(),area=$("ordArea").value.trim(),pin=$("ordPin").value.trim(),pay=$("ordPay").value,utr=$("ordUtr").value.trim();
  if(total()<=0){fail("Please select at least one item using the + button.","ordItems");return}
- if(!name){fail("Please enter your name.","ordName");return}
- if(phone.length!==10){fail("Please enter a 10-digit mobile number.","ordPhone");return}
- if(!addr){fail("Please enter your delivery address.","ordAddr");return}
+ if(name.length<3){fail("Please enter your full name.","ordName");return}
+ if(!/^[6-9]\d{9}$/.test(phone)){fail("Please enter a valid 10-digit Indian mobile number.","ordPhone");return}
+ if(addr.length<10){fail("Please enter your full delivery address (door no, street, area).","ordAddr");return}
  if(!area){fail("Please enter your city / area.","ordArea");return}
  if(!/^\d{6}$/.test(pin)){fail("Please enter a 6-digit pincode.","ordPin");return}
  if(/kumbakonam/i.test(area)&&!isKumbaPin(pin)){fail("Pincode does not match Kumbakonam. Please enter the correct Kumbakonam pincode (612001 / 612002 / 612101–612108).","ordPin");return}
@@ -3851,10 +3851,10 @@ window.mkPlaceOrder=function(){
  if(/nachiyarkoil|natchiyarkoil/i.test(area)&&pin!=="612602"){fail("Pincode does not match Nachiyarkoil. Nachiyarkoil pincode is 612602.","ordPin");return}
  if(pin==="612602"&&!/nachiyarkoil|natchiyarkoil/i.test(area)){fail("612602 is Nachiyarkoil pincode. Please write Nachiyarkoil in City / Area, or correct the pincode.","ordArea");return}
  if(pay==="COD"&&!isKumbakonam(area,pin)){fail("Cash on Delivery is available within Kumbakonam only (correct Kumbakonam pincode required). Please choose UPI.","ordPin");return}
- if(pay==="UPI"&&utr&&utr.length<6){fail("UTR looks too short. Correct it, or clear it and add it after placing the order.","ordUtr");return}
+ if(pay==="UPI"&&utr&&!/^[A-Za-z0-9]{6,30}$/.test(utr)){fail("UTR looks incorrect. Correct it, or clear it and add it after placing the order.","ordUtr");return}
  var code="MKT-"+Math.random().toString(36).slice(2,8).toUpperCase();
  var order={code:code,items:ITEMS.map(function(it,i){return{name:it[0],rate:it[1],qty:qty[i]}}).filter(function(x){return x.qty>0}),total:total(),payment:pay,utr:pay==="UPI"?utr:"",paymentStatus:pay==="UPI"?(utr?"Verification Pending":"UPI Payment Pending"):"COD Pending",status:"Booked",address:addr,area:area,pin:pin,landmark:$("ordLand").value.trim(),refundStatus:"None",refundAmount:0,support:[],history:[{status:"Booked",at:new Date().toISOString()}],createdAt:new Date().toISOString()};
- try{localStorage.setItem("mktech_customer",JSON.stringify({name:name,phone:phone,address:addr,area:area,pin:pin,landmark:order.landmark}))}catch(e){}
+ try{localStorage.setItem("mktech_customer",JSON.stringify({name:name,phone:phone,area:area,pin:pin}))}catch(e){}
  $("ordMsg").textContent="Placing your order...";var btn=$("ordPlaceBtn");if(btn){btn.disabled=true;btn.textContent="Placing Order..."}
  api("enquiries",{method:"POST",body:JSON.stringify({customer_name:name,phone:phone,service:"__ORDER__",area:area,note:JSON.stringify(order),status:"New",assigned_to:""})})
  .then(function(){var next=pay==="UPI"?(utr?"<br>UTR received — Payment: <b>Verification Pending</b>. It becomes Payment Confirmed only after our team verifies.":"<br><b>Next:</b> Pay ₹"+order.total.toLocaleString("en-IN")+" by UPI to <b>78459 19400</b>, then enter the UTR reference in Track / Manage Your Order below. Payment shows <b>Verification Pending</b> until our team verifies it — only then it becomes <b>Payment Confirmed</b>."):"<br>Please keep ₹"+order.total.toLocaleString("en-IN")+" ready for Cash on Delivery.";
@@ -3864,7 +3864,7 @@ window.mkPlaceOrder=function(){
 };
 var cur=null;
 function findOrder(){var code=$("trkCode").value.trim().toUpperCase(),phone=$("trkPhone").value.replace(/\D/g,"").slice(-10);
- if(!code||phone.length!==10)return Promise.reject("Enter order code and 10-digit mobile.");
+ if(!/^MKT-[A-Z0-9]{6}$/.test(code)||!/^[6-9]\d{9}$/.test(phone))return Promise.reject("Enter the correct order code (MKT-XXXXXX) and 10-digit mobile.");
  return api("enquiries?select=*&service=eq.__ORDER__&phone=eq."+phone+"&order=created_at.desc&limit=50").then(function(rows){
   for(var i=0;i<(rows||[]).length;i++){try{var o=JSON.parse(rows[i].note);if(o.code===code){cur={row:rows[i],order:o};return cur}}catch(e){}}
   throw "Order not found. Check code and mobile number.";}).then(function(c){
@@ -3880,11 +3880,11 @@ function show(o){var steps=["Booked","Confirmed","Packed","Out for Delivery","De
  ((o.support||[]).length?"<br><b>Support:</b><br>"+o.support.map(function(m){return esc(m.from)+": "+esc(m.text)}).join("<br>"):"");}
 window.mkTrack=function(){$("trkOut").textContent="Checking...";findOrder().then(function(c){show(c.order)}).catch(function(e){$("trkOut").textContent=String(e&&e.message||e)})};
 function saveCur(){$("trkOut").textContent="Updating...";return api("enquiries?id=eq."+cur.row.id,{method:"PATCH",body:JSON.stringify({note:JSON.stringify(cur.order)})}).then(function(){show(cur.order)})}
-window.mkUpdateUtr=function(){var u=$("trkUtr").value.trim();if(u.length<6){$("trkOut").textContent="Enter the full UTR reference after paying by UPI.";$("trkUtr").classList.add("field-error");$("trkUtr").scrollIntoView({behavior:"smooth",block:"center"});return}
- findOrder().then(function(c){c.order.utr=u;c.order.payment="UPI";c.order.paymentStatus="Verification Pending";c.order.history=c.order.history||[];c.order.history.push({status:"UTR Added",at:new Date().toISOString()});$("trkUtr").value="";return saveCur()}).then(function(){$("trkOut").innerHTML+="✅ UTR saved — Payment: Verification Pending. Payment Confirmed will show only after our team verifies."}).catch(function(e){$("trkOut").textContent="Could not save UTR. "+String(e&&e.message||e)})};
-window.mkSupport=function(){var t=$("supMsg").value.trim();if(!t){$("trkOut").textContent="Enter a support message.";return}
+window.mkUpdateUtr=function(){var u=$("trkUtr").value.trim();if(!/^[A-Za-z0-9]{6,30}$/.test(u)){$("trkOut").textContent="Enter the full UTR reference after paying by UPI.";$("trkUtr").classList.add("field-error");$("trkUtr").scrollIntoView({behavior:"smooth",block:"center"});return}
+ findOrder().then(function(c){if(c.order.payment==="COD")throw "This is a Cash on Delivery order — no UTR needed.";if(c.order.status==="Delivered"||c.order.status==="Cancelled")throw "This order is closed. Please contact support.";if(c.order.paymentStatus==="Payment Confirmed"||c.order.paymentStatus==="Paid - UPI Verified")throw "Payment is already confirmed by our team.";c.order.utr=u;c.order.payment="UPI";c.order.paymentStatus="Verification Pending";c.order.history=c.order.history||[];c.order.history.push({status:"UTR Added",at:new Date().toISOString()});$("trkUtr").value="";return saveCur()}).then(function(){$("trkOut").innerHTML+="✅ UTR saved — Payment: Verification Pending. Payment Confirmed will show only after our team verifies."}).catch(function(e){$("trkOut").textContent="Could not save UTR. "+String(e&&e.message||e)})};
+window.mkSupport=function(){var t=$("supMsg").value.trim();if(t.length<3){$("trkOut").textContent="Enter a support message.";return}
  findOrder().then(function(c){c.order.support=c.order.support||[];c.order.support.push({from:"Customer",text:t,at:new Date().toISOString()});$("supMsg").value="";return saveCur()}).catch(function(e){$("trkOut").textContent="Could not send. "+String(e&&e.message||e)})};
-window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="Delivered"){$("trkOut").textContent="Delivered orders cannot be cancelled online. Please contact support.";return}
+window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="Delivered"||c.order.status==="Cancelled"||c.order.status==="Cancellation Requested"){$("trkOut").textContent="This order cannot be cancelled online now ("+c.order.status+"). Please contact support.";return}
  c.order.status="Cancellation Requested";c.order.history=c.order.history||[];c.order.history.push({status:"Cancellation Requested",at:new Date().toISOString()});return saveCur()}).catch(function(e){$("trkOut").textContent=String(e&&e.message||e)})};
 })();
 </script>
@@ -4109,7 +4109,7 @@ window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="
   <a href="#prices" data-nav="prices"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3.5 12.5 12 4h8.5v8.5L12 21l-8.5-8.5Z"/><circle cx="16.5" cy="8.5" r="1.6"/></svg>Prices</a>
   <a href="#order" data-nav="order">🛒 Order</a>
   <a href="#enquiry" data-nav="enquiry"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4.5"/></svg>Enquiry</a>
-  <a href="tel:+917845919400"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call</a>
+  <a href="#track" data-nav="track">📦 Track</a>
 </nav>
 
 <div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installTitle">
@@ -4343,7 +4343,7 @@ window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="
     var searchTimer = 0;
     searchInput.addEventListener("input", function(){
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(function(){ applySearch(false); }, 90);
+      searchTimer = setTimeout(function(){ if(searchInput.value.trim()){var b=document.querySelector('.mk-tab[data-mk-tab="services"]');if(b&&!b.classList.contains("on"))b.click();} applySearch(false); }, 90);
     });
     searchForm.addEventListener("submit", function(e){ e.preventDefault(); applySearch(true); });
     searchClear.addEventListener("click", function(){
