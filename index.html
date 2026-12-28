@@ -2783,7 +2783,24 @@
     .ny-card{transform:none}
   }
 </style>
-</head>
+<style id="mk-segregation">
+/* Segregated compact layout */
+.topbar .wrap{padding-top:8px!important;padding-bottom:6px!important}
+.nav-strip{display:none!important}
+.searchbar{margin:6px 0!important}
+.mk-tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #e6e9ff;scrollbar-width:none}
+.mk-tabs::-webkit-scrollbar{display:none}
+.mk-tab{flex:1 0 auto;border:1.5px solid #e0e4ff;background:#f4f6ff;color:#25306b;font-weight:800;font-size:15px;padding:11px 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.mk-tab.on{background:linear-gradient(90deg,#2563eb,#9333ea,#ec4899);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(147,51,234,.28)}
+[data-mk-panel]{display:none!important}
+[data-mk-panel].mk-show{display:block!important;animation:mkFade .28s ease}
+@keyframes mkFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main section{padding-top:26px!important;padding-bottom:26px!important}
+.hero{padding:22px 0!important}.fest-slide{min-height:0!important;padding:22px!important}
+.family-banner{margin:14px 0!important}
+.bottom-nav a.mk-on{color:#9333ea!important;font-weight:900}
+@media(max-width:760px){.mk-tab{font-size:14px;padding:10px 14px}main section{padding-top:18px!important;padding-bottom:18px!important}}
+</style></head>
 <body>
 <div id="scrollProgress" aria-hidden="true"></div>
 <div class="splash" id="splash" aria-hidden="true"><div>
@@ -2831,7 +2848,14 @@
   </div>
 </header>
 
-<main id="top">
+<div class="mk-tabs" role="tablist" aria-label="MK Tech sections">
+<button class="mk-tab on" data-mk-tab="home">🏠 Home</button>
+<button class="mk-tab" data-mk-tab="services">🛠 Services</button>
+<button class="mk-tab" data-mk-tab="prices">🏷 Prices</button>
+<button class="mk-tab" data-mk-tab="order">🛒 Order</button>
+<button class="mk-tab" data-mk-tab="track">📦 Track</button>
+<button class="mk-tab" data-mk-tab="enquiry">💬 Enquiry</button>
+</div><main id="top">
   <!-- FESTIVAL BANNER — only the next upcoming festival, auto-updated by date -->
   <div class="wrap fest-top">
     <div class="fest-carousel" id="festBannerWrap" role="region" aria-label="Upcoming festival offer">
@@ -3757,7 +3781,7 @@ html{scroll-padding-top:190px;scroll-padding-bottom:130px} section[id]{scroll-ma
 <label>Payment Method</label>
 <select id="ordPay"><option value="UPI">UPI (place order first, pay next)</option><option value="COD">Cash on Delivery — Kumbakonam only</option></select>
 <div id="ordUpiBox"><label>UPI Transaction / UTR Reference (optional)</label><input id="ordUtr" placeholder="Optional — add now or after placing the order">
-<div class="paynote"><b>Place your order first — no UTR needed now.</b><br>After placing, pay the total by UPI to our shop number <b>78459 19400</b>, then add the UTR reference in Track / Manage Your Order below. We verify payment and confirm your order.</div></div>
+<div class="paynote"><b>Place your order first — no UTR needed now.</b><br>After placing, pay the total by UPI to our shop number <b>78459 19400</b>, then add the UTR reference in the <b>Track</b> page above. Payment shows <b>Verification Pending</b> until our team verifies it — only then it becomes <b>Payment Confirmed</b>.</div></div>
 <div class="msg" id="ordTotal">Total: ₹0</div>
 <button class="btn" id="ordPlaceBtn" onclick="mkPlaceOrder()">Place Order</button>
 <div class="msg" id="ordMsg"></div>
@@ -3812,7 +3836,7 @@ window.mkPlaceOrder=function(){
  try{localStorage.setItem("mktech_customer",JSON.stringify({name:name,phone:phone,address:addr,area:area,pin:pin,landmark:order.landmark}))}catch(e){}
  $("ordMsg").textContent="Placing your order...";var btn=$("ordPlaceBtn");if(btn){btn.disabled=true;btn.textContent="Placing Order..."}
  api("enquiries",{method:"POST",body:JSON.stringify({customer_name:name,phone:phone,service:"__ORDER__",area:area,note:JSON.stringify(order),status:"New",assigned_to:""})})
- .then(function(){var next=pay==="UPI"?(utr?"<br>UTR received. We will verify payment and confirm your order.":"<br><b>Next:</b> Pay ₹"+order.total.toLocaleString("en-IN")+" by UPI to <b>78459 19400</b>, then enter the UTR reference in Track / Manage Your Order below. We verify payment and confirm your order."):"<br>Please keep ₹"+order.total.toLocaleString("en-IN")+" ready for Cash on Delivery.";
+ .then(function(){var next=pay==="UPI"?(utr?"<br>UTR received — Payment: <b>Verification Pending</b>. It becomes Payment Confirmed only after our team verifies.":"<br><b>Next:</b> Pay ₹"+order.total.toLocaleString("en-IN")+" by UPI to <b>78459 19400</b>, then enter the UTR reference in Track / Manage Your Order below. Payment shows <b>Verification Pending</b> until our team verifies it — only then it becomes <b>Payment Confirmed</b>."):"<br>Please keep ₹"+order.total.toLocaleString("en-IN")+" ready for Cash on Delivery.";
   $("ordMsg").innerHTML="✅ Order placed! Your Order Code is <b>"+code+"</b>. Save it for tracking."+next;$("trkCode").value=code;$("trkPhone").value=phone;$("ordMsg").scrollIntoView({behavior:"smooth",block:"center"});})
  .catch(function(){$("ordMsg").textContent="Could not place the order. Please check internet and try again, or WhatsApp us."})
  .then(function(){if(btn){btn.disabled=false;btn.textContent="Place Order"}});
@@ -3836,7 +3860,7 @@ function show(o){var steps=["Booked","Confirmed","Packed","Out for Delivery","De
 window.mkTrack=function(){$("trkOut").textContent="Checking...";findOrder().then(function(c){show(c.order)}).catch(function(e){$("trkOut").textContent=String(e&&e.message||e)})};
 function saveCur(){$("trkOut").textContent="Updating...";return api("enquiries?id=eq."+cur.row.id,{method:"PATCH",body:JSON.stringify({note:JSON.stringify(cur.order)})}).then(function(){show(cur.order)})}
 window.mkUpdateUtr=function(){var u=$("trkUtr").value.trim();if(u.length<6){$("trkOut").textContent="Enter the full UTR reference after paying by UPI.";$("trkUtr").classList.add("field-error");$("trkUtr").scrollIntoView({behavior:"smooth",block:"center"});return}
- findOrder().then(function(c){c.order.utr=u;c.order.payment="UPI";c.order.paymentStatus="Verification Pending";c.order.history=c.order.history||[];c.order.history.push({status:"UTR Added",at:new Date().toISOString()});$("trkUtr").value="";return saveCur()}).then(function(){$("trkOut").innerHTML+="✅ UTR saved. We will verify payment and confirm your order."}).catch(function(e){$("trkOut").textContent="Could not save UTR. "+String(e&&e.message||e)})};
+ findOrder().then(function(c){c.order.utr=u;c.order.payment="UPI";c.order.paymentStatus="Verification Pending";c.order.history=c.order.history||[];c.order.history.push({status:"UTR Added",at:new Date().toISOString()});$("trkUtr").value="";return saveCur()}).then(function(){$("trkOut").innerHTML+="✅ UTR saved — Payment: Verification Pending. Payment Confirmed will show only after our team verifies."}).catch(function(e){$("trkOut").textContent="Could not save UTR. "+String(e&&e.message||e)})};
 window.mkSupport=function(){var t=$("supMsg").value.trim();if(!t){$("trkOut").textContent="Enter a support message.";return}
  findOrder().then(function(c){c.order.support=c.order.support||[];c.order.support.push({from:"Customer",text:t,at:new Date().toISOString()});$("supMsg").value="";return saveCur()}).catch(function(e){$("trkOut").textContent="Could not send. "+String(e&&e.message||e)})};
 window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="Delivered"){$("trkOut").textContent="Delivered orders cannot be cancelled online. Please contact support.";return}
@@ -5360,5 +5384,35 @@ window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="
   setInterval(check, 20000);
 })();
 </script>
-</body>
+<script id="mk-track-page">
+(function(){var t=document.querySelector('#order .track');if(!t)return;
+var sec=document.createElement('section');sec.id='track';sec.style.cssText='padding:28px 16px;max-width:980px;margin:auto';
+var card=document.createElement('div');card.className='ocard';card.innerHTML='<h2>📦 Track Your Order</h2><div class="sub">Enter your Order Code and mobile number to see status, payment, cancellation and refund updates.</div>';
+t.style.borderTop='0';t.style.marginTop='6px';card.appendChild(t);sec.appendChild(card);
+var ord=document.getElementById('order');ord.parentNode.insertBefore(sec,ord.nextSibling);})();
+</script>
+<script id="mk-segregation-js">
+(function(){
+var map={home:['.fest-top','.hero','.marquee','.service-strip','.trust','.trust-badges','.family-banner','#festival','#why','#app'],
+services:['#categories','#services','#equipment','#how'],
+prices:['#prices'],order:['#order'],track:['#track'],enquiry:['#enquiry','#faq']};
+var anchorTab={top:'home',festival:'home',why:'home',app:'home',categories:'services',services:'services',equipment:'services',how:'services',prices:'prices',order:'order',faq:'enquiry',enquiry:'enquiry',track:'track','svc-cctv':'services','svc-wifi':'services','svc-biometric':'services',amc:'services'};
+Object.keys(map).forEach(function(k){map[k].forEach(function(sel){document.querySelectorAll('main '+sel).forEach(function(el){
+ // wrap parent .wrap for family/trust blocks
+ var t=el; if((el.classList.contains('family-banner')||el.classList.contains('trust')||el.classList.contains('trust-badges')||el.classList.contains('service-strip'))&&el.parentElement.classList.contains('wrap'))t=el.parentElement;
+ t.setAttribute('data-mk-panel',k);})})});
+function show(k,scroll){document.querySelectorAll('[data-mk-panel]').forEach(function(el){el.classList.toggle('mk-show',el.getAttribute('data-mk-panel')===k)});
+ document.querySelectorAll('.mk-tab').forEach(function(b){b.classList.toggle('on',b.dataset.mkTab===k)});
+ document.querySelectorAll('.bottom-nav a').forEach(function(a){var h=(a.getAttribute('href')||'').slice(1);a.classList.toggle('mk-on',anchorTab[h]===k)});
+ if(scroll)window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.mk-tab').forEach(function(b){b.onclick=function(){show(b.dataset.mkTab,true);history.replaceState(null,'','#'+b.dataset.mkTab)}});
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+ if(map[id]){e.preventDefault();show(id,true);return}
+ var _el=document.getElementById(id),_pan=_el&&_el.closest('[data-mk-panel]');
+ if(_pan){show(_pan.getAttribute('data-mk-panel'),false);setTimeout(function(){_el.scrollIntoView({behavior:'smooth',block:'start'})},60);return}
+ if(anchorTab[id]){show(anchorTab[id],false);setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60);}});
+var h=location.hash.slice(1);show(map[h]?h:(anchorTab[h]||'home'),false);
+if(anchorTab[h]&&!map[h])setTimeout(function(){var el=document.getElementById(h);if(el)el.scrollIntoView()},300);
+})();
+</script></body>
 </html>
