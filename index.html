@@ -3789,7 +3789,9 @@ window.mkQty=function(i,d){qty[i]=Math.max(0,Math.min(20,qty[i]+d));render()};
 $("ordPay").onchange=render;
 try{var sv=JSON.parse(localStorage.getItem("mktech_customer")||"null");if(sv){$("ordName").value=sv.name||"";$("ordPhone").value=sv.phone||"";$("ordAddr").value=sv.address||"";$("ordArea").value=sv.area||"";$("ordPin").value=sv.pin||"";$("ordLand").value=sv.landmark||"";$("trkPhone").value=sv.phone||""}}catch(e){}
 render();
-function isKumbakonam(area,pin){return /kumbakonam/i.test(area||"")||/^61200[1-9]$/.test(pin||"")}
+var KUMBA_PINS={"612001":1,"612002":1,"612003":1,"612101":1,"612102":1,"612103":1,"612104":1,"612105":1,"612106":1,"612107":1,"612108":1};
+function isKumbaPin(pin){return !!KUMBA_PINS[pin||""]}
+function isKumbakonam(area,pin){return /kumbakonam/i.test(area||"")&&isKumbaPin(pin)}
 function fail(msg,id){$("ordMsg").innerHTML="⚠️ "+esc(msg);if(id&&$(id)){$(id).classList.add("field-error");$(id).scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{$(id).focus({preventScroll:true})}catch(e){}},350);$(id).addEventListener("input",function(){$(id).classList.remove("field-error")},{once:true})}}
 window.mkPlaceOrder=function(){
  var name=$("ordName").value.trim(),phone=$("ordPhone").value.replace(/\D/g,"").slice(-10),addr=$("ordAddr").value.trim(),area=$("ordArea").value.trim(),pin=$("ordPin").value.trim(),pay=$("ordPay").value,utr=$("ordUtr").value.trim();
@@ -3799,7 +3801,11 @@ window.mkPlaceOrder=function(){
  if(!addr){fail("Please enter your delivery address.","ordAddr");return}
  if(!area){fail("Please enter your city / area.","ordArea");return}
  if(!/^\d{6}$/.test(pin)){fail("Please enter a 6-digit pincode.","ordPin");return}
- if(pay==="COD"&&!isKumbakonam(area,pin)){fail("Cash on Delivery is available within Kumbakonam only. Please choose UPI.","ordPay");return}
+ if(/kumbakonam/i.test(area)&&!isKumbaPin(pin)){fail("Pincode does not match Kumbakonam. Please enter the correct Kumbakonam pincode (612001 / 612002 / 612101–612108).","ordPin");return}
+ if(isKumbaPin(pin)&&!/kumbakonam/i.test(area)){fail("This pincode is for Kumbakonam. Please write Kumbakonam in City / Area, or correct the pincode.","ordArea");return}
+ if(/nachiyarkoil|natchiyarkoil/i.test(area)&&pin!=="612602"){fail("Pincode does not match Nachiyarkoil. Nachiyarkoil pincode is 612602.","ordPin");return}
+ if(pin==="612602"&&!/nachiyarkoil|natchiyarkoil/i.test(area)){fail("612602 is Nachiyarkoil pincode. Please write Nachiyarkoil in City / Area, or correct the pincode.","ordArea");return}
+ if(pay==="COD"&&!isKumbakonam(area,pin)){fail("Cash on Delivery is available within Kumbakonam only (correct Kumbakonam pincode required). Please choose UPI.","ordPin");return}
  if(pay==="UPI"&&utr&&utr.length<6){fail("UTR looks too short. Correct it, or clear it and add it after placing the order.","ordUtr");return}
  var code="MKT-"+Math.random().toString(36).slice(2,8).toUpperCase();
  var order={code:code,items:ITEMS.map(function(it,i){return{name:it[0],rate:it[1],qty:qty[i]}}).filter(function(x){return x.qty>0}),total:total(),payment:pay,utr:pay==="UPI"?utr:"",paymentStatus:pay==="UPI"?(utr?"Verification Pending":"UPI Payment Pending"):"COD Pending",status:"Booked",address:addr,area:area,pin:pin,landmark:$("ordLand").value.trim(),refundStatus:"None",refundAmount:0,support:[],history:[{status:"Booked",at:new Date().toISOString()}],createdAt:new Date().toISOString()};
