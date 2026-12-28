@@ -3740,6 +3740,10 @@
 #order .btn{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#2563eb,#9333ea,#ec4899);color:#fff;font-weight:800;font-size:17px;margin-top:16px}
 #order .btn2{background:#eef0ff;color:#25306b} #order .msg{margin-top:12px;font-weight:700} #order .track{margin-top:18px;border-top:1px solid #e6e9ff;padding-top:16px}
 #order .step{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef0ff;margin:3px;font-weight:700} #order .step.on{background:#dcfce7}
+html{scroll-padding-top:190px;scroll-padding-bottom:130px} section[id]{scroll-margin-top:190px} #order{scroll-margin-top:190px;padding-bottom:130px!important} #order input,#order textarea,#order select,#order button{scroll-margin-top:200px;scroll-margin-bottom:130px}
+#order .field-error{border-color:#dc2626!important;outline:3px solid rgba(220,38,38,.22)!important;background:#fff7f7}
+#order .paynote{background:#eef6ff;border:1.5px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin-top:10px;color:#1e3a5f}
+@media(max-width:760px){html{scroll-padding-top:215px;scroll-padding-bottom:150px} section[id]{scroll-margin-top:215px} #order{scroll-margin-top:215px;padding-bottom:150px!important} #order input,#order textarea,#order select,#order button{scroll-margin-top:225px;scroll-margin-bottom:150px} body{padding-bottom:calc(125px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}}
 </style>
 <div class="ocard">
 <h2>🛒 Order Online</h2><div class="sub">Order cameras &amp; accessories, book a service, and track your order. Pay by UPI, or Cash on Delivery within Kumbakonam only.</div>
@@ -3751,17 +3755,19 @@
 <label>Pincode</label><input id="ordPin" inputmode="numeric" maxlength="6" placeholder="6-digit pincode">
 <label>Landmark (optional)</label><input id="ordLand" placeholder="Near...">
 <label>Payment Method</label>
-<select id="ordPay"><option value="UPI">UPI (pay &amp; enter reference)</option><option value="COD">Cash on Delivery — Kumbakonam only</option></select>
-<div id="ordUpiBox"><label>UPI Transaction / UTR Reference</label><input id="ordUtr" placeholder="Pay to 78459 19400 by UPI, then enter reference">
-<div class="sub">Please pay the total by UPI to our shop number <b>78459 19400</b>, then enter the transaction reference. We verify and confirm your order.</div></div>
+<select id="ordPay"><option value="UPI">UPI (place order first, pay next)</option><option value="COD">Cash on Delivery — Kumbakonam only</option></select>
+<div id="ordUpiBox"><label>UPI Transaction / UTR Reference (optional)</label><input id="ordUtr" placeholder="Optional — add now or after placing the order">
+<div class="paynote"><b>Place your order first — no UTR needed now.</b><br>After placing, pay the total by UPI to our shop number <b>78459 19400</b>, then add the UTR reference in Track / Manage Your Order below. We verify payment and confirm your order.</div></div>
 <div class="msg" id="ordTotal">Total: ₹0</div>
-<button class="btn" onclick="mkPlaceOrder()">Place Order</button>
+<button class="btn" id="ordPlaceBtn" onclick="mkPlaceOrder()">Place Order</button>
 <div class="msg" id="ordMsg"></div>
 <div class="track"><h3>📦 Track / Manage Your Order</h3>
 <label>Order Code</label><input id="trkCode" placeholder="MKT-XXXXXX">
 <label>Mobile Number</label><input id="trkPhone" inputmode="tel" maxlength="10" placeholder="10-digit mobile">
 <button class="btn btn2" onclick="mkTrack()">Track Order</button>
 <div class="msg" id="trkOut"></div>
+<label>UPI Transaction / UTR Reference (add after payment)</label><input id="trkUtr" placeholder="Enter UTR after paying by UPI">
+<button class="btn btn2" onclick="mkUpdateUtr()">Save UTR Reference</button>
 <label>Support Message</label><textarea id="supMsg" rows="2" placeholder="Message for MK Tech support"></textarea>
 <button class="btn btn2" onclick="mkSupport()">Send Support Message</button>
 <button class="btn btn2" onclick="mkCancelReq()">Request Cancellation</button>
@@ -3784,19 +3790,26 @@ $("ordPay").onchange=render;
 try{var sv=JSON.parse(localStorage.getItem("mktech_customer")||"null");if(sv){$("ordName").value=sv.name||"";$("ordPhone").value=sv.phone||"";$("ordAddr").value=sv.address||"";$("ordArea").value=sv.area||"";$("ordPin").value=sv.pin||"";$("ordLand").value=sv.landmark||"";$("trkPhone").value=sv.phone||""}}catch(e){}
 render();
 function isKumbakonam(area,pin){return /kumbakonam/i.test(area||"")||/^61200[1-9]$/.test(pin||"")}
+function fail(msg,id){$("ordMsg").innerHTML="⚠️ "+esc(msg);if(id&&$(id)){$(id).classList.add("field-error");$(id).scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{$(id).focus({preventScroll:true})}catch(e){}},350);$(id).addEventListener("input",function(){$(id).classList.remove("field-error")},{once:true})}}
 window.mkPlaceOrder=function(){
  var name=$("ordName").value.trim(),phone=$("ordPhone").value.replace(/\D/g,"").slice(-10),addr=$("ordAddr").value.trim(),area=$("ordArea").value.trim(),pin=$("ordPin").value.trim(),pay=$("ordPay").value,utr=$("ordUtr").value.trim();
- if(total()<=0){$("ordMsg").textContent="Please select at least one item.";return}
- if(!name||phone.length!==10||!addr||!area||!/^\d{6}$/.test(pin)){$("ordMsg").textContent="Please fill name, 10-digit mobile, delivery address, area and pincode.";return}
- if(pay==="COD"&&!isKumbakonam(area,pin)){$("ordMsg").textContent="Cash on Delivery is available within Kumbakonam only. Please choose UPI.";return}
- if(pay==="UPI"&&utr.length<6){$("ordMsg").textContent="Please pay by UPI and enter the transaction reference.";return}
+ if(total()<=0){fail("Please select at least one item using the + button.","ordItems");return}
+ if(!name){fail("Please enter your name.","ordName");return}
+ if(phone.length!==10){fail("Please enter a 10-digit mobile number.","ordPhone");return}
+ if(!addr){fail("Please enter your delivery address.","ordAddr");return}
+ if(!area){fail("Please enter your city / area.","ordArea");return}
+ if(!/^\d{6}$/.test(pin)){fail("Please enter a 6-digit pincode.","ordPin");return}
+ if(pay==="COD"&&!isKumbakonam(area,pin)){fail("Cash on Delivery is available within Kumbakonam only. Please choose UPI.","ordPay");return}
+ if(pay==="UPI"&&utr&&utr.length<6){fail("UTR looks too short. Correct it, or clear it and add it after placing the order.","ordUtr");return}
  var code="MKT-"+Math.random().toString(36).slice(2,8).toUpperCase();
- var order={code:code,items:ITEMS.map(function(it,i){return{name:it[0],rate:it[1],qty:qty[i]}}).filter(function(x){return x.qty>0}),total:total(),payment:pay,utr:pay==="UPI"?utr:"",paymentStatus:pay==="UPI"?"Verification Pending":"COD Pending",status:"Booked",address:addr,area:area,pin:pin,landmark:$("ordLand").value.trim(),refundStatus:"None",refundAmount:0,support:[],history:[{status:"Booked",at:new Date().toISOString()}],createdAt:new Date().toISOString()};
+ var order={code:code,items:ITEMS.map(function(it,i){return{name:it[0],rate:it[1],qty:qty[i]}}).filter(function(x){return x.qty>0}),total:total(),payment:pay,utr:pay==="UPI"?utr:"",paymentStatus:pay==="UPI"?(utr?"Verification Pending":"UPI Payment Pending"):"COD Pending",status:"Booked",address:addr,area:area,pin:pin,landmark:$("ordLand").value.trim(),refundStatus:"None",refundAmount:0,support:[],history:[{status:"Booked",at:new Date().toISOString()}],createdAt:new Date().toISOString()};
  try{localStorage.setItem("mktech_customer",JSON.stringify({name:name,phone:phone,address:addr,area:area,pin:pin,landmark:order.landmark}))}catch(e){}
- $("ordMsg").textContent="Placing your order...";
+ $("ordMsg").textContent="Placing your order...";var btn=$("ordPlaceBtn");if(btn){btn.disabled=true;btn.textContent="Placing Order..."}
  api("enquiries",{method:"POST",body:JSON.stringify({customer_name:name,phone:phone,service:"__ORDER__",area:area,note:JSON.stringify(order),status:"New",assigned_to:""})})
- .then(function(){$("ordMsg").innerHTML="✅ Order placed! Your Order Code is <b>"+code+"</b>. Save it for tracking.";$("trkCode").value=code;$("trkPhone").value=phone;})
- .catch(function(){$("ordMsg").textContent="Could not place the order. Please check internet and try again, or WhatsApp us."});
+ .then(function(){var next=pay==="UPI"?(utr?"<br>UTR received. We will verify payment and confirm your order.":"<br><b>Next:</b> Pay ₹"+order.total.toLocaleString("en-IN")+" by UPI to <b>78459 19400</b>, then enter the UTR reference in Track / Manage Your Order below. We verify payment and confirm your order."):"<br>Please keep ₹"+order.total.toLocaleString("en-IN")+" ready for Cash on Delivery.";
+  $("ordMsg").innerHTML="✅ Order placed! Your Order Code is <b>"+code+"</b>. Save it for tracking."+next;$("trkCode").value=code;$("trkPhone").value=phone;$("ordMsg").scrollIntoView({behavior:"smooth",block:"center"});})
+ .catch(function(){$("ordMsg").textContent="Could not place the order. Please check internet and try again, or WhatsApp us."})
+ .then(function(){if(btn){btn.disabled=false;btn.textContent="Place Order"}});
 };
 var cur=null;
 function findOrder(){var code=$("trkCode").value.trim().toUpperCase(),phone=$("trkPhone").value.replace(/\D/g,"").slice(-10);
@@ -3812,10 +3825,12 @@ function show(o){var steps=["Booked","Confirmed","Packed","Out for Delivery","De
  $("trkOut").innerHTML="<b>"+esc(o.code)+"</b> • ₹"+Number(o.total).toLocaleString("en-IN")+" • "+esc(o.payment)+" • Payment: "+esc(o.paymentStatus)+"<br>"+
  steps.map(function(s,i){return '<span class="step'+(i<=idx?" on":"")+'">'+s+'</span>'}).join("")+
  (o.status==="Cancelled"||o.status==="Cancellation Requested"?"<br>Status: <b>"+esc(o.status)+"</b>":"")+
- "<br>Refund: <b>"+esc(o.refundStatus||"None")+"</b>"+(o.refundAmount?" ₹"+Number(o.refundAmount).toLocaleString("en-IN"):"")+
+ (o.payment==="UPI"?"<br>UTR: <b>"+esc(o.utr||"Not added yet — pay by UPI to 78459 19400, then save the UTR below")+"</b>":"")+"<br>Refund: <b>"+esc(o.refundStatus||"None")+"</b>"+(o.refundAmount?" ₹"+Number(o.refundAmount).toLocaleString("en-IN"):"")+
  ((o.support||[]).length?"<br><b>Support:</b><br>"+o.support.map(function(m){return esc(m.from)+": "+esc(m.text)}).join("<br>"):"");}
 window.mkTrack=function(){$("trkOut").textContent="Checking...";findOrder().then(function(c){show(c.order)}).catch(function(e){$("trkOut").textContent=String(e&&e.message||e)})};
 function saveCur(){$("trkOut").textContent="Updating...";return api("enquiries?id=eq."+cur.row.id,{method:"PATCH",body:JSON.stringify({note:JSON.stringify(cur.order)})}).then(function(){show(cur.order)})}
+window.mkUpdateUtr=function(){var u=$("trkUtr").value.trim();if(u.length<6){$("trkOut").textContent="Enter the full UTR reference after paying by UPI.";$("trkUtr").classList.add("field-error");$("trkUtr").scrollIntoView({behavior:"smooth",block:"center"});return}
+ findOrder().then(function(c){c.order.utr=u;c.order.payment="UPI";c.order.paymentStatus="Verification Pending";c.order.history=c.order.history||[];c.order.history.push({status:"UTR Added",at:new Date().toISOString()});$("trkUtr").value="";return saveCur()}).then(function(){$("trkOut").innerHTML+="✅ UTR saved. We will verify payment and confirm your order."}).catch(function(e){$("trkOut").textContent="Could not save UTR. "+String(e&&e.message||e)})};
 window.mkSupport=function(){var t=$("supMsg").value.trim();if(!t){$("trkOut").textContent="Enter a support message.";return}
  findOrder().then(function(c){c.order.support=c.order.support||[];c.order.support.push({from:"Customer",text:t,at:new Date().toISOString()});$("supMsg").value="";return saveCur()}).catch(function(e){$("trkOut").textContent="Could not send. "+String(e&&e.message||e)})};
 window.mkCancelReq=function(){findOrder().then(function(c){if(c.order.status==="Delivered"){$("trkOut").textContent="Delivered orders cannot be cancelled online. Please contact support.";return}
